@@ -1,5 +1,5 @@
-PSV+uORYJERFKrWQswAI2Sm6I956GIWXOU/2eeyt87NESRisPk5RBri1kTin5qRIjbuyPVd9nEkDKVLNixuFav7b8Q9HJq2xErJ+Ce7eiP681fP2Xzyp/kVbi9fgaXchmb2U8fPFtm7VdJEhx2sdJJVmog0Q1lQ4YgekVLtz3SpJ5VF9EfbkUREmXjdHrxiV80SFLPJfKya/oaRXCWiCtmgREoOX7gU99zgZeqDt1VeaZcQKXeAQVz0NM04XSaowjEVhTMC4Lzesu9fB29GVKhFa1PWErkyDzaE43Ibs/yWOkB3iIjbqwDUJfGO1+8MjtZiXcS5lVekwnFMtjxUSi2QJJ2zmyKrJHrCOkb8t/KozynGoy7jAzfm5OCUDKD5wwYmQGzVYvOPCZCM+H5S1CcLM2M4l2E7vNV5LhWJMa+QX5A3tXEtN+AsW3G6zAA+m2JuRWQ+DaBhkN4Zzt1fLV4OUtnCCCpp+rJiVrm0Rf8Q696C3A9FWkg4w09bgpdLY
-10 5
+XEVSNMz/cOUJqpARoadIkSy2Tjt6bQ9kKRuHR3PWGe3dCbFC2WC1foE3iUAHmKHhkffjEl1/PpTD3+eY7af8UmGGKJusVa5NcHv1jpz9RAEwAfLorlqhRmCTozPgB8YQRiH1s1coma+vUB1NGsJYBcVYobZauftVmecy5VupGyGGKv0B3k+knPKZZh49B7reSj94lKACw2oSP42dtuzvZoRmPw3RRP99HINDDG13pEboaau5wzxrGDRFhI24g2KPRozEa+U0g/634RK2vJzLmx5rHDgBD8EPlkqPj4xBRIVqH5G/tXjfGTcoaO9UBdp+0uaH07oiD6diDncyeQGNTUp8mmTeH+bc/OaKF+DPythA6t5Hpdp3d3jtUd0K3+JOQq2DtU77PpxsNjV4sT7WZjaLdYOOkWlDq/zSeEswP59Jnsp+1QQ4ELpcgN3NMSaKxHrKoqvsatWxLcaCoeJ277pRJV3SwIZW+SS9CCem4PxI1RrE6pevNzVXUR5VSjC6
+11 5
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -285,14 +285,14 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
 </div>
 
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div class="col" id="dc"></div></dialog>
-<dialog id="edit" aria-labelledby="et"><h2 id="et">Editar tarea</h2><form class="col" id="ef" style="display:grid"><input id="e-name" maxlength="120" aria-label="Nombre"><select id="e-area" aria-label="Área"></select><select id="e-lug" aria-label="Lugar"></select><select id="e-min" aria-label="Tiempo"></select><select id="e-md" aria-label="Cómo se hace"></select><label class="si" id="e-fjl"><input type="checkbox" id="e-fj">Se hace sí o sí todos los días</label><textarea id="e-nt" rows="3" maxlength="2000" aria-label="Notas" placeholder="Notas de esta tarea"></textarea><button type="button" data-dic="e-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar nota</button><button class="main">Guardar</button><button type="button" id="e-rec"></button><button type="button" id="e-move"></button><button type="button" id="e-med"></button><button type="button" id="e-del">Borrar</button><button type="button" class="quiet" id="e-x">Cancelar</button></form></dialog>
+<dialog id="edit" aria-labelledby="et"><h2 id="et">Editar tarea</h2><form class="col" id="ef" style="display:grid"><input id="e-name" maxlength="120" aria-label="Nombre"><select id="e-area" aria-label="Área"></select><select id="e-lug" aria-label="Lugar"></select><select id="e-min" aria-label="Tiempo"></select><label id="e-mrl">Minutos que duró<input id="e-mr" type="number" inputmode="numeric" min="0" max="1440" step="1" placeholder="Sin esto no suma tiempo"></label><select id="e-md" aria-label="Cómo se hace"></select><label class="si" id="e-fjl"><input type="checkbox" id="e-fj">Se hace sí o sí todos los días</label><textarea id="e-nt" rows="3" maxlength="2000" aria-label="Notas" placeholder="Notas de esta tarea"></textarea><button type="button" data-dic="e-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar nota</button><button class="main">Guardar</button><button type="button" id="e-rec"></button><button type="button" id="e-move"></button><button type="button" id="e-med"></button><button type="button" id="e-del">Borrar</button><button type="button" class="quiet" id="e-x">Cancelar</button></form></dialog>
 <dialog id="reg" aria-labelledby="rt"><h2 id="rt"></h2><form class="col" id="rf" style="display:grid"><input id="g-name" maxlength="80" autocomplete="off" aria-label="Nombre"><select id="g-pos" aria-label="Resultado"></select><input id="g-date" type="date" aria-label="Fecha"><button class="main">Guardar</button><button type="button" class="quiet" id="g-x">Cancelar</button></form></dialog>
 <dialog id="noc" aria-labelledby="qt"><h2 id="qt"></h2><form class="col" id="qf" style="display:grid"><div class="two" style="margin:0"><label>Me acosté<input type="time" id="q-a" required></label><label>Me levanté<input type="time" id="q-b" required></label></div><label>Tardé en dormirme<select id="q-l"></select></label><label>Sin dormir a media noche<select id="q-w"></select></label><p id="q-tot" style="margin:0"></p><button class="main">Guardar</button><button type="button" id="q-del">Borrar esta noche</button><button type="button" class="quiet" id="q-x">Cancelar</button></form></dialog>
 <dialog id="pk" aria-labelledby="pkt"><h2 id="pkt"></h2><p>¿Cuánto tiempo le quieres dar?</p><form class="col" id="pkf" style="display:grid"><div class="mins" id="pk-m" role="group" aria-label="Tiempo"></div><label>Otro tiempo, en minutos<input id="pk-o" type="number" inputmode="numeric" min="1" max="600" step="1"></label><button class="main">Empezar ahora</button><button type="button" id="pk-p"></button><button type="button" id="pk-r">Recordármela después</button><button type="button" id="pk-q">Quitar de mis principales</button><button type="button" class="quiet" id="pk-x">Cancelar</button></form></dialog>
 <dialog id="av" aria-labelledby="avt"><h2 id="avt"></h2><p id="avp"></p><form class="col" id="avf" style="display:grid"><div class="mins" id="av-m" role="group" aria-label="Avisarme en"></div><div class="two" style="margin:0"><label>Otros minutos<input id="av-o" type="number" inputmode="numeric" min="1" max="600" step="1"></label><label>O a esta hora<input id="av-h" type="time"></label></div><input id="av-n" maxlength="120" autocomplete="off" aria-label="Qué te recuerdo" placeholder="¿Qué te recuerdo? (opcional)"><button class="main">Poner aviso</button><button type="button" id="av-ya">Ya quedó, marcarla hecha</button><button type="button" class="quiet" id="av-x">Cancelar</button></form></dialog>
 <dialog id="fj" aria-labelledby="fjt"><h2 id="fjt">Mis tareas de sí o sí</h2><p>Toca las que tienes que hacer todos los días. Cada día aparecen solas hasta arriba de tu lista.</p><div class="fjs" id="fj-l"></div><form class="col" id="fjf" style="display:grid"><input id="fj-n" maxlength="120" autocomplete="off" aria-label="Otra tarea diaria" placeholder="Escribe otra"><button>Agregar</button><button type="button" class="main" id="fj-x">Listo</button></form></dialog>
 <dialog id="nta" aria-labelledby="nat"><h2 id="nat">Notas</h2><p id="nap"></p><form class="col" id="naf" style="display:grid"><textarea id="n-nt" rows="5" maxlength="2000" aria-label="Notas" placeholder="Escribe lo que quieras recordar"></textarea><button type="button" data-dic="n-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar nota</button><button class="main">Guardar</button><button type="button" class="quiet" id="na-x">Cancelar</button></form></dialog>
-<dialog id="ya" aria-labelledby="yt"><h2 id="yt">Algo que ya hice</h2><form class="col" id="yf" style="display:grid"><input id="y-name" maxlength="120" autocomplete="off" aria-label="Qué hiciste" placeholder="¿Qué hiciste? Ej. Ver un video" required><select id="y-area" aria-label="Área"></select><label>Minutos que duró<input id="y-min" type="number" inputmode="numeric" min="1" max="1440" step="1" placeholder="Opcional"></label><label>Qué día<input id="y-dia" type="date" required></label><textarea id="y-nt" rows="3" maxlength="2000" aria-label="Notas" placeholder="Notas: de qué fue, qué aprendiste (opcional)"></textarea><button type="button" data-dic="y-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar nota</button><button class="main">Guardar</button><button type="button" class="quiet" id="y-x">Cancelar</button></form></dialog>
+<dialog id="ya" aria-labelledby="yt"><h2 id="yt">Algo que ya hice</h2><form class="col" id="yf" style="display:grid"><input id="y-name" maxlength="120" autocomplete="off" aria-label="Qué hiciste" placeholder="¿Qué hiciste? Ej. Ver un video" required><select id="y-area" aria-label="Área"></select><label>Minutos que duró<input id="y-min" type="number" inputmode="numeric" min="1" max="1440" step="1" placeholder="Sin esto no suma tiempo"></label><label>Qué día<input id="y-dia" type="date" required></label><textarea id="y-nt" rows="3" maxlength="2000" aria-label="Notas" placeholder="Notas: de qué fue, qué aprendiste (opcional)"></textarea><button type="button" data-dic="y-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar nota</button><button class="main">Guardar</button><button type="button" class="quiet" id="y-x">Cancelar</button></form></dialog>
 <dialog id="nt" aria-labelledby="ntt"><h2 id="ntt">Suéltalo aquí</h2><form class="col" id="ntf" style="display:grid"><textarea id="f-nt" rows="3" maxlength="2000" aria-label="Lo que te da vueltas" placeholder="Una idea por línea"></textarea><button type="button" data-dic="f-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar</button><button class="main">Guardar para después</button><button type="button" class="quiet" id="nt-x">Cancelar</button></form></dialog>
 <div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
 
@@ -407,12 +407,20 @@ const sinAv=({avf,avi,avn,ave,...t})=>t;
 const boton=(t,m)=>t.avf?'Ver mi aviso':modo(t)==='a'?'Poner aviso':modo(t)==='n'?'Ya la hice':`Empezar ${m} ${m===1?'minuto':'minutos'}`;
 const plan=()=>tasks().filter(t=>!t.done&&isToday(t)).sort((a,b)=>!!a.avf-!!b.avf||esPr(b)-esPr(a)||(esPr(a)?a.pr-b.pr:0)||!!b.fj-!!a.fj||(a.ron??99)-(b.ron??99)||(a.ord??a.at)-(b.ord??b.at));
 const half=id=>{const t=S.items[id],d=day();if(t&&!t.done&&!t.med?.includes(d))put(id,{...t,med:[...(t.med||[]),d].slice(-90)})};
-const info=t=>[!t.done&&t.med?.length&&'a medias',AREAS[t.area],LUGAR[plc(t)],!t.done&&t.avf&&(t.avf>Date.now()?'suena a las '+hora(ahora(t.avf)):'ya sonó'),!t.done&&!t.avf&&modo(t)==='a'&&'con aviso',(t.done||modo(t)==='t')&&(t.done?t.mins:t.tm||t.mins)&&(t.done?t.mins:t.tm||t.mins)+' min',!t.done&&t.today&&t.today<day()&&'viene de antes'].filter(Boolean).join(' · ');
+/* tiempo de cada tarea: el de sus bloques; si se marcó hecha sin usar el reloj, el que tenía asignado */
+const porTarea=()=>{const m=new Map();all('s').forEach(s=>{const k=s.t||(s.man?s.id:s.name);if(m.has(k))m.get(k).push(s);else m.set(k,[s])});return m};
+const suyas=(t,m)=>[...(m.get(t.id)||[]),...(m.get('s'+t.id.slice(1))||[]),...(m.get(t.name)||[]).filter(s=>!s.t&&!s.man&&s.at>=t.at&&s.at<=(t.done||Infinity)+6e4&&(!t.fj||day(s.at)===(t.done?day(t.done):t.today)))];
+const est=t=>modo(t)==='t'?t.tm||t.mins||0:0;
+const segs=(t,m)=>{const a=suyas(t,m);return a.length?a.reduce((n,s)=>n+s.sec,0):est(t)*60};
+const ses=(m=porTarea())=>[...all('s'),...all('t').filter(t=>t.done&&S.run?.task!==t.id&&est(t)&&!suyas(t,m).length).map(t=>({id:'e'+t.id,k:'s',t:t.id,at:t.done,sec:est(t)*60,area:t.area,name:t.name,slips:0,man:1}))];
+let PT=new Map();
+const info=t=>[!t.done&&t.med?.length&&'a medias',AREAS[t.area],LUGAR[plc(t)],!t.done&&t.avf&&(t.avf>Date.now()?'suena a las '+hora(ahora(t.avf)):'ya sonó'),!t.done&&!t.avf&&modo(t)==='a'&&'con aviso',t.done?(segs(t,PT)?span(segs(t,PT)):modo(t)==='t'&&'sin tiempo anotado'):modo(t)==='t'&&(t.tm||t.mins)&&(t.tm||t.mins)+' min',!t.done&&t.today&&t.today<day()&&'viene de antes'].filter(Boolean).join(' · ');
 const steps=t=>t.id===S.sel&&!t.done&&t.pasos?.length?`<div class="steps">${t.pasos.map((p,i)=>`<button data-id="${esc(t.id)}" data-step="${i}" aria-pressed="${!!p.d}">${esc(p.t)}</button>`).join('')}</div>`:'';
 const li=t=>`<li class="${t.done?'did ':''}${t.id===S.sel?'on':''}"><button class="tick" data-tick="${esc(t.id)}" aria-label="${t.done?'Marcar pendiente':'Marcar hecha'}: ${esc(t.name)}"><i></i></button><button class="name" data-pick="${esc(t.id)}"><span>${esc(t.name)}</span><small>${esc(info(t))}</small>${t.nt?`<small class="nt">${esc(t.nt)}</small>`:''}</button><div class="lado">${t.done?'':`<button data-hacer="${esc(t.id)}" aria-label="${t.avf?'Ver aviso de':modo(t)!=='t'?'Poner aviso a':'Hacer'} ${esc(t.name)}">${t.avf?'Ver':{t:'Hacer',a:'Avisar',n:'Recordar'}[modo(t)]}</button>`}<button class="quiet" data-edit="${esc(t.id)}" aria-label="Editar ${esc(t.name)}">Editar</button></div>${steps(t)}</li>`;
 let addOpen=!!S.f['f-name'];
 const writeTask=()=>{view('hoy');addOpen=true;draw();$('f-name').focus()};
 function draw(){
+  PT=porTarea();
   const o=plan();if(!o.some(t=>t.id===S.sel&&(!t.avf||o[0].avf))){S.sel=o[0]?.id||'';if(o[0]?.tm)S.mins=o[0].tm}
   const cur=S.items[S.sel],later=tasks().filter(t=>!t.done&&!isToday(t)),did=tasks().filter(t=>t.done&&isToday(t)),n=o.length+did.length;
   $('pick').textContent=cur?cur.name:n?'Terminaste todo por hoy':'¿Qué vas a empezar?';
@@ -437,7 +445,7 @@ function draw(){
   $('l-des').innerHTML=later.map(li).join('');$('s-des').hidden=!later.length;
   $('ideas').innerHTML=n?'':IDEAS.map((x,i)=>`<button data-idea="${i}">${x[0]}</button>`).join('');
   const now=new Date(),days=[...Array(7)].map((_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i,12));
-  const ss=all('s').filter(s=>day(s.at)>=day(days[0])),sum=a=>a.reduce((n,s)=>n+s.sec,0);
+  const ss=ses(PT).filter(s=>day(s.at)>=day(days[0])),sum=a=>a.reduce((n,s)=>n+s.sec,0);
   const by=days.map(d=>sum(ss.filter(s=>day(s.at)===day(d)))),mx=Math.max(...by,60);
   $('p-days').textContent=by.filter(Boolean).length+' de 7 días';
   $('p-bars').innerHTML=days.map((d,i)=>`<div><span>${by[i]?Math.max(1,Math.round(by[i]/60))+' min':''}</span><i style="height:${by[i]/mx*62}%"></i><span>${d.toLocaleDateString('es',{weekday:'short'})}</span></div>`).join('');
@@ -673,7 +681,7 @@ function retos(){
   const d=day(),w=day(shift(-7)),now=new Date(),h=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5),five=x=>Math.ceil(x/5)*5;
   const i=h%4,avg=count(x=>x>=w&&x<d)[i]/7,goal=Math.min(i===3?80:200,Math.max(i===3?10:20,five(avg*1.1)));
   const R=[{t:`${goal} ${EX[i][0].toLowerCase()}`,cur:count(x=>x===d)[i],goal}];
-  const ss=all('s'),old=ss.filter(s=>day(s.at)>=w&&day(s.at)<d),hoy=ss.filter(s=>day(s.at)===d),dn=all('t').filter(t=>t.done),k=h%3;
+  const ss=ses(),old=ss.filter(s=>day(s.at)>=w&&day(s.at)<d),hoy=ss.filter(s=>day(s.at)===d),dn=all('t').filter(t=>t.done),k=h%3;
   if(k===0){const g=Math.min(240,Math.max(15,five(old.reduce((s,x)=>s+x.sec,0)/420*1.1)));R.push({t:`${g} minutos de enfoque`,cur:Math.floor(hoy.reduce((s,x)=>s+x.sec,0)/60),goal:g})}
   else if(k===1)R.push({t:'2 bloques de 5 minutos o más sin distraerte',cur:hoy.filter(s=>s.sec>=290&&!s.slips&&!s.man).length,goal:2});
   else{const g=Math.min(20,Math.max(3,Math.ceil(dn.filter(t=>day(t.done)>=w&&day(t.done)<d).length/7)+1));R.push({t:`Terminar ${g} tareas`,cur:dn.filter(t=>day(t.done)===d).length,goal:g})}
@@ -720,7 +728,7 @@ function openReg(mode){
 let wOff=0,wCtl=null;
 const sunday=o=>{const n=new Date();return shift(-n.getDay()+7*o)};
 function week(o){
-  const e=sunday(o),b=day(e),a=day(shift(-6,e)),pa=day(shift(-13,e)),pb=day(shift(-7,e)),dn=all('t').filter(t=>t.done),ins=d=>d>=a&&d<=b,T=dn.filter(t=>ins(day(t.done))),ss=all('s').filter(s=>ins(day(s.at)));
+  const e=sunday(o),b=day(e),a=day(shift(-6,e)),pa=day(shift(-13,e)),pb=day(shift(-7,e)),dn=all('t').filter(t=>t.done),ins=d=>d>=a&&d<=b,T=dn.filter(t=>ins(day(t.done))),ss=ses().filter(s=>ins(day(s.at)));
   return{a,b,T,hechas:T.length,antes:dn.filter(t=>day(t.done)>=pa&&day(t.done)<=pb).length,min:Math.round(ss.reduce((n,s)=>n+s.sec,0)/60),sal:ss.reduce((n,s)=>n+(s.slips||0),0),reps:count(ins),retos:all('c').filter(c=>ins(c.d)&&!c.id.endsWith('-3')).length,
     areas:ACT.map(i=>[AREAS[i],T.filter(t=>t.area===i).length]),medias:all('t').filter(t=>(t.med||[]).some(ins)&&!(t.done&&day(t.done)<=b)).map(t=>t.name)}}
 const weekHas=w=>w.hechas||w.min||w.reps.some(Boolean);
@@ -875,7 +883,7 @@ function tick(){
 function cumplir(){const r=S.run,pas=el()-r.total;r.libre=1;keep();if(pas<60)ring();tick()}
 function end(){
   const r=S.run,sec=Math.round(r.libre?el():Math.min(el(),r.total)),id=uid('s');S.run=null;keep();awake(false);tick();
-  if(sec>=30){put(id,{k:'s',at:Date.now(),sec,area:r.area,name:r.name,slips:r.slips});half(r.task)}
+  if(sec>=30){put(id,{k:'s',t:r.task,at:Date.now(),sec,area:S.items[r.task]?.area??r.area,name:r.name,slips:r.slips});half(r.task)}
   cierre(r,id,sec)}
 function cierre(r,id,sec){
   const t=S.items[r.task],live=t&&!t.done,mas=sec-r.total,sig=live&&sec>=30&&esPr(t)&&plan().find(x=>esPr(x)&&!x.avf&&modo(x)==='t'&&x.pr>t.pr);
@@ -982,18 +990,28 @@ document.addEventListener('click',e=>{
   else if(d.reps){S.reps=+d.reps;keep();drawBody()}
   else if(d.rep){const i=+d.rep,n=+d.n;if(addReps(i,n))up();else if(n>0)toast(`Sumaste ${n} ${EX[i][0].toLowerCase()}.`,()=>addReps(i,-n))}
   else if(d.idea)addTask(...IDEAS[d.idea]);
-  else if(d.tick){const id=d.tick,t=S.items[id];put(id,{...sinAv(t),done:t.done?0:Date.now(),today:t.today||day()});if(!t.done)move(gain(t))}
+  else if(d.tick){const id=d.tick,t=S.items[id];put(id,{...sinAv(t),done:t.done?0:Date.now(),today:t.today||day()});if(!t.done)move(gain(t),()=>cuanto(id))}
   else if(d.step!=null){const t=S.items[d.id];put(d.id,{...t,pasos:t.pasos.map((p,i)=>i===+d.step?{...p,d:!p.d}:p)});if(S.items[d.id].pasos[d.step].d)half(d.id);tick()}
   else if(d.hacer||d.pick){const id=d.hacer||d.pick;if(!S.items[id].done)elegir(id)}
   else if(d.avm){$('av-o').value=$('av-h').value='';avMin(+d.avm)}
   else if(d.fj){const x=FIJAS[d.fj];ponFija(x[0],x[1])}
   else if(d.fjx)quitaFija(d.fjx);
   else if(d.pkm){$('pk-o').value='';pkMin(+d.pkm)}
-  else if(d.edit){ed=d.edit;const t=S.items[ed];$('e-name').value=t.name;opts('e-area',[...ACT,...(t.area<4?[t.area]:[])].map(n=>[n,AREAS[n]]));$('e-area').value=t.area;$('e-lug').value=plc(t);opts('e-min',[[0,'Sin tiempo'],...[...new Set([...MIN,...(t.mins?[t.mins]:[])])].sort((a,b)=>a-b).map(m=>[m,m+' min'])]);$('e-min').value=t.mins||0;$('e-nt').value=t.nt||'';opts('e-md',[['t','Contar mi tiempo'],['a','No contar tiempo: avisarme cuando esté'],['n','No contar tiempo: solo marcarla']]);$('e-md').value=modo(t);$('e-md').hidden=$('e-fjl').hidden=!!t.done;$('e-fj').checked=!!t.fj;$('e-move').hidden=!!t.done||!!t.fj;$('e-rec').hidden=!!t.done;$('e-rec').textContent=t.avf?'Ver su recordatorio':'Ponerle un recordatorio';$('e-move').textContent=isToday(t)?'Quitar de hoy':'Pasar a hoy';$('e-med').hidden=!!t.done;$('e-med').textContent=t.med?.includes(day())?'Quitar a medias de hoy':'La dejé a medias hoy';$('edit').showModal()}});
+  else if(d.edit)editar(d.edit)});
+function editar(id){ed=id;const t=S.items[ed];const h=!!t.done,mr=Math.round(segs({id:ed,...t},porTarea())/60);$('e-min').hidden=h;$('e-mrl').hidden=!h;$('e-mr').value=mr||'';$('e-mr').dataset.v=mr;$('e-name').value=t.name;opts('e-area',[...ACT,...(t.area<4?[t.area]:[])].map(n=>[n,AREAS[n]]));$('e-area').value=t.area;$('e-lug').value=plc(t);opts('e-min',[[0,'Sin tiempo'],...[...new Set([...MIN,...(t.mins?[t.mins]:[])])].sort((a,b)=>a-b).map(m=>[m,m+' min'])]);$('e-min').value=t.mins||0;$('e-nt').value=t.nt||'';opts('e-md',[['t','Contar mi tiempo'],['a','No contar tiempo: avisarme cuando esté'],['n','No contar tiempo: solo marcarla']]);$('e-md').value=modo(t);$('e-md').hidden=$('e-fjl').hidden=!!t.done;$('e-fj').checked=!!t.fj;$('e-move').hidden=!!t.done||!!t.fj;$('e-rec').hidden=!!t.done;$('e-rec').textContent=t.avf?'Ver su recordatorio':'Ponerle un recordatorio';$('e-move').textContent=isToday(t)?'Quitar de hoy':'Pasar a hoy';$('e-med').hidden=!!t.done;$('e-med').textContent=t.med?.includes(day())?'Quitar a medias de hoy':'La dejé a medias hoy';$('edit').showModal()}
+function cuanto(id){
+  const t=S.items[id];if(!t?.done||S.run||modo(t)!=='t'||segs({id,...t},porTarea()))return;
+  const pon=m=>{if(S.items[id])put(id,{...S.items[id],mins:m});toast('Sumé '+m+' min a '+AREAS[t.area]+'.')};
+  ask('¿Cuánto tardaste?',t.name+' no tenía tiempo. Se suma a '+AREAS[t.area]+'.',[...[5,15,30,60].map(m=>[m+' min',()=>pon(m)]),['Otro tiempo',()=>{if(S.items[id])editar(id)}],['No contar tiempo',null,'quiet']])}
+/* al editar, sus bloques siguen a la tarea: nombre, área y minutos corregidos */
+function ajusta(id,v,t){
+  const L=suyas({id,...v},porTarea()),a=+$('e-mr').dataset.v,n=Math.min(1440,Math.max(0,Math.round(+$('e-mr').value||0))),m={};let k=1;
+  if(t.done&&n!==a){t.mins=n;delete t.tm;if(L.length)k=n*60/L.reduce((x,s)=>x+s.sec,0);else if(n)t.md='t'}
+  L.forEach(({id:i,...s})=>m[i]=k?{...s,t:id,area:t.area,name:t.name,sec:Math.round(s.sec*k)}:null);return m}
 $('go').onclick=()=>S.items[S.sel]?begin(S.mins):writeTask();$('b-add').onclick=writeTask;
 $('add').onsubmit=e=>{e.preventDefault();const l=lines($('f-name').value);if(!l.length)return $('f-name').focus();addOpen=false;addTasks(l,elegida('f-area'));$('f-area').value='';clearText()};
 $('park').onsubmit=e=>{e.preventDefault();if(addTask($('f-park').value,null)){$('f-park').value='';delete S.f['f-park'];keep();$('f-park').blur()}};
-$('ef').onsubmit=e=>{e.preventDefault();const n=$('e-name').value.trim();if(!n)return;const v=S.items[ed],ar=+$('e-area').value,t={...v,name:n,area:ar,...(ar!==v.area?{af:1}:{}),lug:+$('e-lug').value,mins:+$('e-min').value,nt:$('e-nt').value.trim()};if(!t.done&&$('e-md').value!==modo(t))t.md=$('e-md').value;$('edit').close();if(t.man)return putAll(hecho(ed,t));if(t.done)return put(ed,t);guardaFija(ed,t,$('e-fj').checked)};
+$('ef').onsubmit=e=>{e.preventDefault();const n=$('e-name').value.trim();if(!n)return;const v=S.items[ed],ar=+$('e-area').value,t={...v,name:n,area:ar,...(ar!==v.area?{af:1}:{}),lug:+$('e-lug').value,...(v.done?{}:{mins:+$('e-min').value}),nt:$('e-nt').value.trim()};if(!t.done&&$('e-md').value!==modo(t))t.md=$('e-md').value;const m=ajusta(ed,v,t);$('edit').close();if(t.done)return putAll({...m,[ed]:t});if(Object.keys(m).length)putAll(m);guardaFija(ed,t,$('e-fj').checked)};
 $('e-med').onclick=()=>{const t=S.items[ed],d=day();$('edit').close();if(t.med?.includes(d))put(ed,{...t,med:t.med.filter(x=>x!==d)});else half(ed)};
 $('e-rec').onclick=()=>{$('edit').close();const x=S.items[ed];if(x.avf)elegir(ed);else pedirAviso(ed,etapa(x))};$('pk-r').onclick=()=>{$('pk').close();pedirAviso(pkId,0)};
 $('e-x').onclick=()=>$('edit').close();
@@ -1072,7 +1090,7 @@ function guardaFija(id,t,si){
   const f=t.fj;if(!si){const {fj,...v}=t;return putAll({[id]:v,...(f?{[f]:null}:{})})}
   const n=f&&S.items[f]?f:uid('d'),{name,area,md,lug,mins,tm,nt}=t,d={k:'d',name,area,...(md?{md}:{}),lug,mins,...(tm?{tm}:{}),...(nt?{nt}:{}),at:S.items[n]?.at||Date.now()};
   if(n===f)return putAll({[f]:d,[id]:t});
-  const h=idHoy(n);if(S.sel===id)S.sel=h;putAll({[n]:d,[id]:null,[h]:{...t,fj:n,today:day()}});toast('Va a aparecer todos los días.')}
+  const h=idHoy(n);if(S.sel===id)S.sel=h;const mv={};all('s').forEach(({id:i,...s})=>{if(s.t===id)mv[i]={...s,t:h}});putAll({...mv,[n]:d,[id]:null,[h]:{...t,fj:n,today:day()}});toast('Va a aparecer todos los días.')}
 $('b-fj').onclick=()=>{drawFijas();$('fj').showModal()};$('fj-x').onclick=()=>$('fj').close();
 $('fjf').onsubmit=e=>{e.preventDefault();const n=$('fj-n').value.trim();if(!n)return $('fj-n').focus();if(all('d').some(x=>sinTil(x.name)===sinTil(n)))return toast('Esa ya está en tu lista.');$('fj-n').value='';ponFija(n)};
 /* notas y tareas ya hechas */
