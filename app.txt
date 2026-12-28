@@ -1,5 +1,5 @@
-bZjiMT4GXIEuUCkUOsw37LfgC5hJMb3Xl1dtTXBJ+xVs4/vGMhC6mx9zxtfbFHuzNvFObe+0ggzmmuAYN3qN1ZmASNmVES0tbZMnnWj+abqa6nu6VD+nIZug1SIdgadC3Zw/vp17+O21wolWClTW1EiSgKXytQAsfxBjOgrsQtKzjozMxJv8mDA8DH1gq5KurCx3DgZRiNUovRQ+z8g5HC5JxzJ4myf7XF/xv2VgWxrzWtCeqFM41TPQSuOExeOUJ0z9fydJUg5B1gEM8nVj3TXK5wxaGCiAATfojNeTFCZy8/IceaZlSiGze+6BDj6cVDETZPAwdTjkFgxMn1KTlz4+yFOSwrvfMuk1Y5wdcx5ZJAsugH+PfALH1ofz568JfhH/KsWHsm0xB8AxIqzjZ+5p6AcJZGdka78IHIpSUy0W/2dic4ufZqvk+RqVTSL/hw7OR4imDQzoo+cdTREnrvc1yClEzJ9G3hmz0n0A+LTX30DNLBgHvnt8PdhjKJLk
-9 5
+PSV+uORYJERFKrWQswAI2Sm6I956GIWXOU/2eeyt87NESRisPk5RBri1kTin5qRIjbuyPVd9nEkDKVLNixuFav7b8Q9HJq2xErJ+Ce7eiP681fP2Xzyp/kVbi9fgaXchmb2U8fPFtm7VdJEhx2sdJJVmog0Q1lQ4YgekVLtz3SpJ5VF9EfbkUREmXjdHrxiV80SFLPJfKya/oaRXCWiCtmgREoOX7gU99zgZeqDt1VeaZcQKXeAQVz0NM04XSaowjEVhTMC4Lzesu9fB29GVKhFa1PWErkyDzaE43Ibs/yWOkB3iIjbqwDUJfGO1+8MjtZiXcS5lVekwnFMtjxUSi2QJJ2zmyKrJHrCOkb8t/KozynGoy7jAzfm5OCUDKD5wwYmQGzVYvOPCZCM+H5S1CcLM2M4l2E7vNV5LhWJMa+QX5A3tXEtN+AsW3G6zAA+m2JuRWQ+DaBhkN4Zzt1fLV4OUtnCCCpp+rJiVrm0Rf8Q696C3A9FWkg4w09bgpdLY
+10 5
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -310,13 +310,14 @@ const STUCK=[
  ['No tengo energía','Levántate, toma agua y estírate un minuto. Si después sigues igual, elige la tarea más fácil.']];
 let S={items:{},dirty:{},run:null,sel:'',mins:5,reps:10,modo:'',estilo:'calma',mov:true,sue:{w:'06:00',h:8,al:false,dias:[1,1,1,1,1,1,1],rt:'pasos',una:0,lag:20,bl:1},cama:0,dr:null,f:{}};
 try{S=Object.assign(S,JSON.parse(N.load()||'{}'))}catch(e){}
-const keep=()=>{N.save(JSON.stringify(S));N.bloque(turno())};
-/* Android guarda un solo aviso: va el que suene primero. Con la app oculta se deja un minuto el que acaba de sonar */
+const keep=()=>{N.save(JSON.stringify(S));N.bloque(turno());if(varios())N.avisos(JSON.stringify(Object.entries(S.items).filter(([,t])=>t&&t.k==='t'&&!t.done&&t.avf>Date.now()-864e5).map(([id,t])=>({id,n:t.avn||t.name,fin:Math.round(t.avf)})).sort((a,b)=>a.fin-b.fin)))};
+const varios=()=>typeof N.avisos==='function';
+/* desde la 1.6 cada recordatorio tiene su alarma. Antes Android guardaba un solo aviso: va el que suene primero. Con la app oculta se deja un minuto el que acaba de sonar */
 const turno=()=>{const r=S.run,n=Date.now(),v=n-(document.hidden?65e3:0),q=Object.values(S.items).filter(t=>t&&t.k==='t'&&!t.done&&t.avf>v).sort((a,b)=>a.avf-b.avf)[0],a=S.avi!==false;
   let b=r&&!r.hold?{n:r.name,fin:r.libre?0:Math.round(r.start+(r.lost+r.total)*1000),ini:Math.round(r.start+r.lost*1000),avi:a}:null;
-  if(q&&(!b||!b.fin||b.fin<v||q.avf<b.fin))b={n:q.avn||q.name,fin:q.avf,ini:q.avi,avi:a};
+  if(q&&!varios()&&(!b||!b.fin||b.fin<v||q.avf<b.fin))b={n:q.avn||q.name,fin:q.avf,ini:q.avi,avi:a};
   return b?JSON.stringify(b):''};
-setInterval(()=>{if(document.hidden&&Object.values(S.items).some(t=>t&&t.avf&&!t.done))keep()},20000);
+setInterval(()=>{if(!varios()&&document.hidden&&Object.values(S.items).some(t=>t&&t.avf&&!t.done))keep()},20000);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
