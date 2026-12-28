@@ -1,5 +1,5 @@
-BrYfNeWnSYho5G9tODPPjlMwb0DaCE3jIroiDpFV2gBcEc5SN6L62HZQJPlUFMMjWoKQg6sJoo4b1zHQH+ncDl2SlJEVjEYUtplcn9bJ5i/sVThQseLD/doeCHVYKJMflji/TZWrUVwdQmjdbtmFJ/QKjWBA6SOpNhbddetTYRpHn+25vQRANleenPYpRLUkhxRKXlmFXLvk7n+US0d0ydLW9+/aaLXWDSwlQU2R9guU5LeaAk1pQUplEB2EEVRCa175wcyrjq+pCPtHycQ9JqYkjqGGjtHw9X9KumC23e1lFt4JQRD2159RuYZl9fvBqFngijvLDXQUjBT+mUTJzWGjYwJVSANfxJQBsVYOeZmBIqmLYla3HOW7ySooGZNl0Rlbfar1BmPYz1ymTofU642fetLEYgSwfwxbvXsyJEWey/pn34VN/zqeH0eKmeT0gxcAtx5dZUVxXuwsbkDBp7rCUWh3onm8wJd9gAtSIkE9AEQ44wdn49xq7doWiPLg
-7 5
+sAGB/TJYt+lc7UIF39rvhEEm6ZGDU2kiqbEl5XtyvMUkm+T+204m154g4aL6iXf0xyJY1IXFjqUDX3njweAm8EKsG0VqxKW6dBA8VXAPWX97wwtMciKi+lnLhOKvaPJwDjeNjQ9Fp8Anof4pzQn3eu7Av4NnV/XMp8Amr4hNBUK1zKFo1eheoLLeVmS7kK1vFhYY+zbvGzf0J6megasHqqnQekxjeOyjPLTvzbNJvYH1e36IXVEZNQGYBVNmFVmy4zdASXDVyOfHkB0gIAXxqcd6ksLOezRiM9ps6FoW9yCb4VyIyY/8OMAecztW64dHQqDbd73BvKwFO/GW57qtzC8J6KZ8av8Lkg/k4eoh/SanqT3srVPGfZHvYxApikvDe438+JirZMBftW3vyHBNBkqJp+2tJIoewkp7+GyJEofgG4F8HIhIzR785hC2sX17t4449oU+DaTBWm3StHoFntxH1E5e+cm66IHfFrw+G19h5LVsS68tclB5vrrJWolH
+8 5
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -327,7 +327,14 @@ window.__archivo=(r,tx)=>{if(r==='abierto'){$('b-txt').value=tx;$('b-rest').clic
 window.__atras=()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}if(S.run)return true;if(openA){openA=0;drawAreas();return true}if($('v-hoy').hidden){view('hoy');return true}return false};
 let acto='';const U={nada:'Tienes la última versión.',lista:'Hay una actualización lista.',instalar:'Hay una versión nueva que se instala a mano. No desinstales esta.',sin_internet:'No hay internet para buscar cambios.',error:'No se pudo revisar. Inténtalo más tarde.'};
 function drawAct(m){$('u-est').textContent=`Versión ${N.version()}. ${m||U[acto]||'Se actualiza sola cuando hay internet.'}`;$('u-bus').textContent=acto==='lista'?'Aplicar ahora':acto==='instalar'?'Descargarla':'Buscar actualizaciones'}
-window.__act=(r,pedido)=>{acto=pedido||r==='lista'||r==='instalar'?r:'';drawAct();if(r==='instalar'&&!pedido&&!S.run&&S.uav!==day()){S.uav=day();keep();toast('Hay una versión nueva. Descárgala en Ajustes.')}};
+let auto=false,toco=false,seFue=0;
+['pointerdown','keydown','input'].forEach(e=>addEventListener(e,()=>{toco=true},true));
+const revisar=()=>{auto=true;toco=false;N.buscar()};
+const libre=()=>!toco&&!S.run&&!document.hidden&&!$('v-hoy').hidden&&!document.querySelector('dialog[open]')&&![...document.querySelectorAll('textarea')].some(e=>e.value.trim());
+/* como mucho una vez por minuto, para que un fallo nunca la deje recargando sin parar */
+function sola(){let u=0;try{u=+sessionStorage.act||0}catch(e){}if(!libre()||Math.abs(Date.now()-u)<6e4)return;try{sessionStorage.act=Date.now()}catch(e){return}N.aplicar()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)seFue=Date.now();else if(seFue&&Date.now()-seFue>=6e4)revisar()});
+window.__act=(r,pedido)=>{if(auto&&pedido){auto=false;pedido=''}if(r==='lista')setTimeout(sola,300);acto=pedido||r==='lista'||r==='instalar'?r:'';drawAct();if(r==='instalar'&&!pedido&&!S.run&&S.uav!==day()){S.uav=day();keep();toast('Hay una versión nueva. Descárgala en Ajustes.')}};
 let barra='';
 function barras(){const c=e=>(getComputedStyle(e).backgroundColor.match(/\d+/g)||[0,0,0]).slice(0,3).reduce((a,n)=>a*256+ +n,0),f=!$('focus').hidden,a=c(document.querySelector('header')),b=f?a:c(document.body),n=night(),k=[a,b,n].join();if(k!==barra){barra=k;N.bars(a,b,n)}}
 
@@ -1033,8 +1040,10 @@ despierto();
 setInterval(tick,500);
 let today=day();setInterval(()=>{if(day()!==today){today=day();draw()}},30000);
 connect();drawAct();
-$('u-bus').onclick=()=>{if(acto==='lista')N.aplicar();else if(acto==='instalar')N.descargar();else{drawAct('Buscando cambios.');N.buscar()}};
+$('u-bus').onclick=()=>{if(acto==='lista')N.aplicar();else if(acto==='instalar')N.descargar();else{auto=false;drawAct('Buscando cambios.');N.buscar()}};
 N.lista();
+{const v=N.version(),a=S.pag;if(a!==v){S.pag=v;keep();if(a?v>a:Object.keys(S.items).length)toast('La app se actualizó sola.')}}
+revisar();
 }
 </script>
 </body>
