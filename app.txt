@@ -1,5 +1,5 @@
-Zj4lPIYD3tMlCSLZhy8oV+3bEh5KL9iia/KMRjBx0C7FSgsLHxQYTyx8ZUHQ1XgX4zazf8D4nnoBB37w3pDVc2aBViUmWA/PsBOBfzQCttKA1esUXBGOS/iisvYrDwIQydh6Lr0HjPPmcP3myUxD+2Lq7fBaKDPfVg/XyPLSU8FXFdWMyhr92jU5YNKKM0XYLwpDCR47SDq/znhcNtkK5ZQV09DOHeyAQfqWpkIBnxmg3yror/EHdoV+N8jYMh0P8K3h6gJq6L3NuXpdbtKmppcCw3DTNjf2PtGCVzr/V6lLDbb0sInYlKS0xn5c+AIbcIze5TWK+vQ0OXd35d+Aff3VOeXzt2G5uZtPqutS2PJEloMZ7AlgZTx4pnAnMj5Umap4y2NfOpX/l+xtnTb0MVYSnZYW4BRXa9YIoBNhs9a1T2PgLjg0ok95cSrrts2X68qytw45D/ulTMzoEogX5sZG6oOtT15EGT6CSW3kg2ii5Qr7DhcpCOwtkuK0ESbi
-5 4
+a1zNeVin1mBAsM0sZzHj6+/6Lv/8IAomtkpEK6Mk6HRK/VTeVe56SmHHTPtB7STN+D7Ei6kPLjdhf8sKl9NsRhYKzRxPG3hdVQifT6HLj33cxAEQfI1mmS7wsDLvxvhhzTWgC3yBOg7bTMKwq+G82EqmbP+YXQZInlp6AQ7IWe94XTM9tVakR5gkdSzX+NuZ7hIU4XtfSeAX+8yKqQnXyvR4WHYIrtZfy6HxzskDNh0cZK91376PF8PLYOgQSzS9XKmOX/JqFfySfu4acQJ+O2l93l7sbIVjpu1uOizbe9AsqSXTCPTEdawh57sgxCD2L7Ip2z7PLyHK7oCpReioJKdulLjMmStAGswmBbvqDMvPHro4p0dUSwh2b2fWFenrdEiCjSvDUNa4/jdYb5wzfquCunQu8cG6496BbgWcUktIovAzkbwGIxy0DS+wKhOOgmbhC5uMg47TkYDjGsN+zELP9x/fmw1RXVPlqglwc8EgRbIyBFIDc5cTXNHseQCT
+6 5
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -61,11 +61,12 @@ li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--soft);p
 .name{flex:1;background:none;text-align:start;padding:6px 8px;border-radius:var(--r);overflow-wrap:anywhere;font-weight:500}
 .name small{display:block;color:var(--mute);font-size:14px;font-weight:400}
 .on .name{background:var(--soft)}
+.name .nt{white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;color:inherit}
 .tick{width:44px;flex:none;padding:0;background:none;display:grid;place-items:center}
 .tick i{width:26px;height:26px;border:2.5px solid var(--act);border-radius:50%;display:grid;place-items:center}
 .did .tick i{background:var(--act)}
 .did .tick i::after{content:"";width:6px;height:11px;border:solid var(--on);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
-.did .name{text-decoration:line-through;color:var(--mute)}
+.did .name{color:var(--mute)}.did .name>span{text-decoration:line-through}#hist .name{color:var(--ink)}#hist .name>span{text-decoration:none}
 form.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:22px}
 textarea{grid-column:1/-1;font:inherit;color:inherit;border:2px solid transparent;border-radius:var(--r);background:var(--soft);padding:12px 14px;width:100%;min-height:96px;max-height:260px;resize:vertical;field-sizing:content}
 textarea::placeholder{color:var(--mute)}
@@ -191,7 +192,8 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
       <div id="l-hoy"></div>
       <details id="more" hidden><summary></summary><div id="l-more"></div></details>
       <form class="add" id="add"><textarea id="f-name" rows="3" maxlength="6000" aria-label="Tareas nuevas" placeholder="Escribe o dicta todo lo que tienes que hacer, una tarea por línea"></textarea><select id="f-area" aria-label="Área"></select><button class="main">Guardar</button></form>
-      <div id="acts"><button id="b-add">Agregar tareas</button><button id="ia">Organizar con IA</button></div>
+      <button type="button" data-dic="f-name" style="width:100%;margin-top:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar tareas</button><div id="acts" style="margin-top:8px"><button id="b-add">Agregar tareas</button><button id="ia">Organizar con IA</button></div>
+      <button class="lg" id="b-ya" style="margin-top:8px">Registrar algo que ya hice</button>
       <p id="ia-msg" role="status"></p>
       <div class="ideas" id="ideas"></div>
       <details id="did" hidden><summary></summary><ul id="l-did"></ul></details>
@@ -209,6 +211,7 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
       <section><h2>Últimos 7 días</h2><p class="big" id="p-days"></p><p>Fallar un día no borra nada.</p><div class="bars" id="p-bars"></div></section>
       <section><h2>En qué enfocaste tu tiempo</h2><div id="p-area"></div></section>
       <section><h2>Distracciones</h2><p class="big" id="p-slip"></p><p id="p-slip2"></p></section>
+      <section><h2>Lo que has hecho</h2><p id="h-nada">Aquí se juntan tus tareas terminadas, con sus notas.</p><div id="hist"></div><button class="lg" id="h-mas">Ver más</button></section>
     </div>
   </div>
   <div id="v-pre" hidden>
@@ -246,13 +249,13 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
     <section><h2>Ejercicio entre tareas</h2><p>Al terminar una tarea te toca una tanda de lo que menos llevas. En burpees es la mitad. Si algo te duele, sáltala.</p>
       <div class="seg" id="movs" role="group" aria-label="Ejercicio entre tareas" style="margin-top:12px"><button data-mov="1">Activado</button><button data-mov="0">Apagado</button></div>
       <h3>Repeticiones por tanda</h3><div class="seg" id="reps" role="group" aria-label="Repeticiones por tanda"></div></section>
-    <section><h2>Avisos</h2><p>Si te sales a otra app durante un bloque, te llega un aviso para volver.</p>
-      <div class="seg" id="avis" role="group" aria-label="Avisos" style="margin-top:12px"><button data-avi="1">Activados</button><button data-avi="0">Apagados</button></div></section>
+    <section><h2>Reloj en las notificaciones</h2><p>Si te sales durante un bloque, ves ahí cuánto te falta. La alarma del final suena siempre.</p>
+      <div class="seg" id="avis" role="group" aria-label="Reloj en las notificaciones" style="margin-top:12px"><button data-avi="1">Activados</button><button data-avi="0">Apagados</button></div></section>
     <section><h2>Inteligencia artificial</h2><p id="k-est"></p><button class="lg main" id="k-pon"></button><button class="lg" id="k-qui">Quitar mi clave</button>
       <details><summary>Cómo consigo mi clave</summary><ol><li>Entra a platform.claude.com y crea tu cuenta. Es aparte de tu cuenta normal de Claude.</li><li>Carga poco saldo y deja apagada la recarga automática.</li><li>En API keys crea una clave y cópiala.</li><li>Vuelve aquí y toca Agregar mi clave.</li></ol><p>No le mandes tu clave a nadie: quien la tenga puede gastar tu saldo.</p><button class="lg" id="k-web">Abrir la página de claves</button></details></section>
     <section><h2>Ayuda</h2>
       <details><summary>Cómo funciona la app</summary><ol><li><b>Hoy:</b> escribe tus tareas, elige una y toca Empezar. La IA puede ordenarlas por ti.</li><li><b>Cuerpo:</b> tus ejercicios del mes y el monito, que crece con ellos.</li><li><b>Sueño:</b> tu horario, el calendario de horas dormidas y el doctor del sueño.</li><li><b>Progreso:</b> cómo avanza cada área. Toca una para ver sus logros.</li><li><b>Premios:</b> los retos del día y lo que canjeas con tus monedas.</li></ol></details>
-      <details><summary>Bloquear las apps que te distraen</summary><p>Esta app nota cuando te sales, pero no puede cerrar otras. Tu Android sí. Los nombres cambian un poco según la marca.</p><ol><li>Abre Ajustes del teléfono y entra a Bienestar digital.</li><li>Busca el modo Sin distracciones, o Concentración.</li><li>Marca las apps que más te distraen.</li><li>Actívalo antes de tocar Empezar.</li></ol></details></section>
+      <details><summary>Bloquear las apps que te distraen</summary><p>Esta app no puede cerrar otras. Tu Android sí. Los nombres cambian un poco según la marca.</p><ol><li>Abre Ajustes del teléfono y entra a Bienestar digital.</li><li>Busca el modo Sin distracciones, o Concentración.</li><li>Marca las apps que más te distraen.</li><li>Actívalo antes de tocar Empezar.</li></ol></details></section>
     <section><h2>Actualizaciones</h2><p id="u-est" role="status"></p><button class="lg" id="u-bus"></button></section>
     <section><h2>Tus datos</h2><p id="net" role="status">Conectando con tu cuenta.</p>
       <button class="lg" id="b-arch">Guardar un respaldo</button><button class="lg" id="b-copia">Copiar un respaldo como texto</button>
@@ -273,15 +276,18 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
   <div class="low">
     <form id="park"><input id="f-park" maxlength="120" autocomplete="off" aria-label="Idea para después" placeholder="¿Se te cruzó algo? Anótalo"><button>Guardar</button></form>
     <button class="go" data-stuck>Me quiero distraer</button>
+    <button id="r-nta" style="width:100%;margin-top:8px"></button>
     <div class="two"><button id="pause">Pausar</button><button id="stop">Terminar</button></div>
   </div>
 </div>
 
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div class="col" id="dc"></div></dialog>
-<dialog id="edit" aria-labelledby="et"><h2 id="et">Editar tarea</h2><form class="col" id="ef" style="display:grid"><input id="e-name" maxlength="120" aria-label="Nombre"><select id="e-area" aria-label="Área"></select><select id="e-lug" aria-label="Lugar"></select><select id="e-min" aria-label="Tiempo estimado"></select><button class="main">Guardar</button><button type="button" id="e-move"></button><button type="button" id="e-med"></button><button type="button" id="e-del">Borrar</button><button type="button" class="quiet" id="e-x">Cancelar</button></form></dialog>
+<dialog id="edit" aria-labelledby="et"><h2 id="et">Editar tarea</h2><form class="col" id="ef" style="display:grid"><input id="e-name" maxlength="120" aria-label="Nombre"><select id="e-area" aria-label="Área"></select><select id="e-lug" aria-label="Lugar"></select><select id="e-min" aria-label="Tiempo"></select><textarea id="e-nt" rows="3" maxlength="2000" aria-label="Notas" placeholder="Notas de esta tarea"></textarea><button type="button" data-dic="e-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar nota</button><button class="main">Guardar</button><button type="button" id="e-move"></button><button type="button" id="e-med"></button><button type="button" id="e-del">Borrar</button><button type="button" class="quiet" id="e-x">Cancelar</button></form></dialog>
 <dialog id="reg" aria-labelledby="rt"><h2 id="rt"></h2><form class="col" id="rf" style="display:grid"><input id="g-name" maxlength="80" autocomplete="off" aria-label="Nombre"><select id="g-pos" aria-label="Resultado"></select><input id="g-date" type="date" aria-label="Fecha"><button class="main">Guardar</button><button type="button" class="quiet" id="g-x">Cancelar</button></form></dialog>
 <dialog id="noc" aria-labelledby="qt"><h2 id="qt"></h2><form class="col" id="qf" style="display:grid"><div class="two" style="margin:0"><label>Me acosté<input type="time" id="q-a" required></label><label>Me levanté<input type="time" id="q-b" required></label></div><label>Tardé en dormirme<select id="q-l"></select></label><label>Sin dormir a media noche<select id="q-w"></select></label><p id="q-tot" style="margin:0"></p><button class="main">Guardar</button><button type="button" id="q-del">Borrar esta noche</button><button type="button" class="quiet" id="q-x">Cancelar</button></form></dialog>
-<dialog id="nt" aria-labelledby="ntt"><h2 id="ntt">Suéltalo aquí</h2><form class="col" id="ntf" style="display:grid"><textarea id="f-nt" rows="3" maxlength="2000" aria-label="Lo que te da vueltas" placeholder="Una idea por línea"></textarea><button class="main">Guardar para después</button><button type="button" class="quiet" id="nt-x">Cancelar</button></form></dialog>
+<dialog id="nta" aria-labelledby="nat"><h2 id="nat">Notas</h2><p id="nap"></p><form class="col" id="naf" style="display:grid"><textarea id="n-nt" rows="5" maxlength="2000" aria-label="Notas" placeholder="Escribe lo que quieras recordar"></textarea><button type="button" data-dic="n-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar nota</button><button class="main">Guardar</button><button type="button" class="quiet" id="na-x">Cancelar</button></form></dialog>
+<dialog id="ya" aria-labelledby="yt"><h2 id="yt">Algo que ya hice</h2><form class="col" id="yf" style="display:grid"><input id="y-name" maxlength="120" autocomplete="off" aria-label="Qué hiciste" placeholder="¿Qué hiciste? Ej. Ver un video" required><select id="y-area" aria-label="Área"></select><label>Minutos que duró<input id="y-min" type="number" inputmode="numeric" min="1" max="1440" step="1" placeholder="Opcional"></label><label>Qué día<input id="y-dia" type="date" required></label><textarea id="y-nt" rows="3" maxlength="2000" aria-label="Notas" placeholder="Notas: de qué fue, qué aprendiste (opcional)"></textarea><button type="button" data-dic="y-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar nota</button><button class="main">Guardar</button><button type="button" class="quiet" id="y-x">Cancelar</button></form></dialog>
+<dialog id="nt" aria-labelledby="ntt"><h2 id="ntt">Suéltalo aquí</h2><form class="col" id="ntf" style="display:grid"><textarea id="f-nt" rows="3" maxlength="2000" aria-label="Lo que te da vueltas" placeholder="Una idea por línea"></textarea><button type="button" data-dic="f-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar</button><button class="main">Guardar para después</button><button type="button" class="quiet" id="nt-x">Cancelar</button></form></dialog>
 <div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
 
 <script>
@@ -298,7 +304,7 @@ const STUCK=[
  ['No tengo energía','Levántate, toma agua y estírate un minuto. Si después sigues igual, elige la tarea más fácil.']];
 let S={items:{},dirty:{},run:null,sel:'',mins:5,reps:10,modo:'',estilo:'calma',mov:true,sue:{w:'06:00',h:8,al:false,dias:[1,1,1,1,1,1,1],rt:'pasos',una:0,lag:20,bl:1},cama:0,dr:null,f:{}};
 try{S=Object.assign(S,JSON.parse(N.load()||'{}'))}catch(e){}
-const keep=()=>{N.save(JSON.stringify(S));N.run(S.run&&S.run.why!=='pause'&&S.avi!==false?S.run.name:'')};
+const keep=()=>{N.save(JSON.stringify(S));const r=S.run;N.bloque(r&&!r.hold?JSON.stringify({n:r.name,fin:r.libre?0:Math.round(r.start+(r.lost+r.total)*1000),ini:Math.round(r.start+r.lost*1000),avi:S.avi!==false}):'')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -316,7 +322,7 @@ const porque=e=>({sin_clave:'Falta tu clave de Claude: agrégala en Ajustes.',cl
 function drawIA(){const h=N.hayClave(),u=N.usadas();$('k-est').textContent=h?`Conectada con Claude Haiku. Hoy usaste ${u} de 5 consultas.`:'Agrega tu clave de Claude para que la IA organice tu día. Sin ella, la app alterna tus tareas por su cuenta.';$('k-pon').textContent=h?'Cambiar clave':'Agregar mi clave';$('k-qui').hidden=!h}
 window.__clave=r=>{drawIA();toast({ok:'Listo, la IA ya está conectada.',probando:'Revisando tu clave.',formato:'Esa clave no parece completa. Empieza con sk-ant-.',clave_mala:'Claude no aceptó esa clave. Cópiala otra vez.',sin_internet:'No hay internet para revisar la clave.'}[r]||'No se pudo guardar la clave. Inténtalo de nuevo.')};
 window.__archivo=(r,tx)=>{if(r==='abierto'){$('b-txt').value=tx;$('b-rest').click()}else toast(r==='guardado'?'Respaldo guardado.':'No se pudo usar ese archivo.')};
-window.__atras=()=>{const d=document.querySelector('dialog[open]');if(d){if(S.run?.why!=='away')d.close();return true}if(S.run)return true;if(openA){openA=0;drawAreas();return true}if($('v-hoy').hidden){view('hoy');return true}return false};
+window.__atras=()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}if(S.run)return true;if(openA){openA=0;drawAreas();return true}if($('v-hoy').hidden){view('hoy');return true}return false};
 let acto='';const U={nada:'Tienes la última versión.',lista:'Hay una actualización lista.',instalar:'Hay una versión nueva que se instala a mano. No desinstales esta.',sin_internet:'No hay internet para buscar cambios.',error:'No se pudo revisar. Inténtalo más tarde.'};
 function drawAct(m){$('u-est').textContent=`Versión ${N.version()}. ${m||U[acto]||'Se actualiza sola cuando hay internet.'}`;$('u-bus').textContent=acto==='lista'?'Aplicar ahora':acto==='instalar'?'Descargarla':'Buscar actualizaciones'}
 window.__act=(r,pedido)=>{acto=pedido||r==='lista'||r==='instalar'?r:'';drawAct();if(r==='instalar'&&!pedido&&!S.run&&S.uav!==day()){S.uav=day();keep();toast('Hay una versión nueva. Descárgala en Ajustes.')}};
@@ -359,6 +365,14 @@ function dial(el,m){
    `<circle cx="100" cy="103" r="20" fill="#000" opacity=".15"/><circle cx="100" cy="100" r="20" fill="var(--knob)"/><path d="M100 100L${p(a,40)}" stroke="var(--knob)" stroke-width="9" stroke-linecap="round"/><circle cx="95" cy="94" r="5" fill="#fff" opacity=".25"/>`}
 
 /* listas */
+/* área por las palabras de la tarea, aunque traigan errores de dedo; los nombres propios mandan sobre lo general */
+const PISTA=[[6,/\bag\w{2,6}ia\b/],[5,/\b[jy]iu|jit?su|\bbjj\b|tatami/],[4,/\bshots?\b|\bcombi\b|carrito/],[8,/\btrad(ing|e|ear)|\bbtc\b|bitcoin|cripto|forex|backtest|mis operaciones/],
+  [5,/\bentren|\bgym\b|gimnasio|pesas|\bcorrer\b|sparring/],[7,/\bver\b.*\bvideo|\ble(er|yendo)\b|libro|\bcurso|estudi|podcast|medita|aprend|ingles|habito|reflexi/],
+  [6,/client|campan|anuncio|marketing|guion|\breels?\b|publicaci|propuesta|\bads\b|contenido|\bvideos?\b|logo|redes/],
+  [9,/\bcasa\b|lavar|cocin|compra|super\b|farmacia|pagar|recibo|banco|medico|doctor|dentista|familia|\bmama\b|\bpapa\b|\bropa\b|limpi|barrer|trapear|orden|tramite|mandado|comida/]];
+const adivina=s=>{const x=s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return PISTA.find(([,r])=>r.test(x))?.[0]};
+/* minutos que faltan para la hora escrita en la tarea, si trae una */
+const falta=(s,n=new Date())=>{const m=s.match(/\b(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b/i);return m&&+m[1]<=12?(+m[1]%12+(/p/i.test(m[3])?12:0))*60+ +(m[2]||0)-n.getHours()*60-n.getMinutes():null};
 const tasks=()=>all('t').sort((a,b)=>a.at-b.at);
 const isToday=t=>t.done?day(t.done)===day():!!t.today&&t.today<=day();
 const plc=t=>t.lug??(/^(ir|salir|pasar) (a|al|por)\b|^comprar\b|s[uú]per|farmacia/i.test(t.name)?2:[2,3,5].includes(t.area)||/^(llamar|lavar|barrer|limpiar|ordenar|tender|cocinar|sacar|regar|caminar|estirar|trapear|recoger|hacer ejercicio)\b/i.test(t.name)?1:0);
@@ -366,7 +380,7 @@ const plan=()=>tasks().filter(t=>!t.done&&isToday(t)).sort((a,b)=>(a.ron??99)-(b
 const half=id=>{const t=S.items[id],d=day();if(t&&!t.done&&!t.med?.includes(d))put(id,{...t,med:[...(t.med||[]),d].slice(-90)})};
 const info=t=>[!t.done&&t.med?.length&&'a medias',AREAS[t.area],LUGAR[plc(t)],t.mins&&t.mins+' min',!t.done&&t.today&&t.today<day()&&'viene de antes'].filter(Boolean).join(' · ');
 const steps=t=>t.id===S.sel&&!t.done&&t.pasos?.length?`<div class="steps">${t.pasos.map((p,i)=>`<button data-id="${esc(t.id)}" data-step="${i}" aria-pressed="${!!p.d}">${esc(p.t)}</button>`).join('')}</div>`:'';
-const li=t=>`<li class="${t.done?'did ':''}${t.id===S.sel?'on':''}"><button class="tick" data-tick="${esc(t.id)}" aria-label="${t.done?'Marcar pendiente':'Marcar hecha'}: ${esc(t.name)}"><i></i></button><button class="name" data-pick="${esc(t.id)}">${esc(t.name)}<small>${esc(info(t))}</small></button><button class="quiet" data-edit="${esc(t.id)}" aria-label="Editar ${esc(t.name)}">Editar</button>${steps(t)}</li>`;
+const li=t=>`<li class="${t.done?'did ':''}${t.id===S.sel?'on':''}"><button class="tick" data-tick="${esc(t.id)}" aria-label="${t.done?'Marcar pendiente':'Marcar hecha'}: ${esc(t.name)}"><i></i></button><button class="name" data-pick="${esc(t.id)}"><span>${esc(t.name)}</span><small>${esc(info(t))}</small>${t.nt?`<small class="nt">${esc(t.nt)}</small>`:''}</button><button class="quiet" data-edit="${esc(t.id)}" aria-label="Editar ${esc(t.name)}">Editar</button>${steps(t)}</li>`;
 let addOpen=!!S.f['f-name'];
 const writeTask=()=>{view('hoy');addOpen=true;draw();$('f-name').focus()};
 function draw(){
@@ -398,15 +412,20 @@ function draw(){
   $('p-bars').innerHTML=days.map((d,i)=>`<div><span>${by[i]?Math.max(1,Math.round(by[i]/60))+' min':''}</span><i style="height:${by[i]/mx*62}%"></i><span>${d.toLocaleDateString('es',{weekday:'short'})}</span></div>`).join('');
   const ar=AREAS.map((_,i)=>sum(ss.filter(s=>s.area===i))),av=[...ACT,0,1,2,3].filter(i=>i>3||ar[i]),am=Math.max(...ar,1);
   $('p-area').innerHTML=av.map(i=>`<div class="row"><span>${AREAS[i]}</span><i style="width:${ar[i]/am*100}%"></i><span>${ar[i]?span(ar[i]):'0 min'}</span></div>`).join('');
-  const sl=ss.reduce((n,s)=>n+(s.slips||0),0),cl=ss.filter(s=>!s.slips).length;
+  const bl=ss.filter(s=>!s.man),sl=bl.reduce((n,s)=>n+(s.slips||0),0),cl=bl.filter(s=>!s.slips).length;
   $('p-slip').textContent=sl+(sl===1?' vez':' veces');
-  $('p-slip2').textContent=ss.length?`te saliste durante un bloque. ${cl} de ${ss.length} ${ss.length===1?'bloque':'bloques'} sin distraerte.`:'Aquí verás cuántas veces te sales durante un bloque.';
+  $('p-slip2').textContent=bl.length?`te distrajiste durante un bloque. ${cl} de ${bl.length} ${bl.length===1?'bloque':'bloques'} sin distraerte.`:'Aquí verás cuántas veces te distraes durante un bloque.';drawHist();
   drawBody();drawAreas();drawPre();drawWeek();drawSue();checkRetos()}
+let hN=20;
+function drawHist(){
+  const T=tasks().filter(t=>t.done).sort((a,b)=>b.done-a.done);let d='',h='';
+  T.slice(0,hN).forEach(t=>{const x=day(t.done);if(x!==d){h+=(d?'</ul>':'')+`<h3>${esc(new Date(t.done).toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'}))}</h3><ul>`;d=x}h+=li(t)});
+  $('hist').innerHTML=h+(d?'</ul>':'');$('h-nada').hidden=!!d;$('h-mas').hidden=T.length<=hN}
 const lines=s=>s.split('\n').map(x=>x.replace(/^\s*(?:[-*•]|\d+[.)])\s*/,'').trim().slice(0,120)).filter(Boolean);
 const clearText=()=>{$('f-name').value='';delete S.f['f-name'];keep()};
 function addTasks(names,area){
   const m={},at=Date.now(),today=S.run?'':day();
-  names.forEach((name,i)=>m[uid('t')]={k:'t',name,area,today,done:0,at:at+i,ron:99});
+  names.forEach((name,i)=>m[uid('t')]={k:'t',name,area:area??adivina(name)??9,...(area!=null?{af:1}:{}),today,done:0,at:at+i,ron:99});
   putAll(m);
   if(S.run)toast('Anotado. Sigue con lo tuyo.');else if(names.length>1)toast(`Agregué ${names.length} tareas.`)}
 const addTask=(name,area)=>{const l=lines(name);if(l.length)addTasks(l,area);return l.length>0};
@@ -424,10 +443,11 @@ function applyPlan(rows){
   plan().forEach(t=>{if(!used.has(t.id)){const {id,...v}=t;old[id]=v;m[id]={...v,ron:last+1,ord:i++}}});
   S.sel='';putAll(m);return()=>putAll(old)}
 function localPlan(extra,area){
-  const ts=[...plan(),...extra.map(name=>({name,area}))].map(t=>({id:t.id,name:t.name,area:t.area,lug:plc(t),mins:t.mins}));
-  const q=[0,1].map(n=>ts.filter(t=>t.lug===n)),out=[];
+  const ts=[...plan(),...extra.map(name=>({name,area:area??9,af:area!=null}))].map(t=>{const a=t.af?t.area:adivina(t.name)??t.area;return{id:t.id,name:t.name,area:a,lug:plc({...t,area:a}),mins:t.mins}});
+  const ya=ts.filter(t=>{const f=falta(t.name);return f!=null&&f>=-15&&f<=120}).sort((a,b)=>falta(a.name)-falta(b.name));
+  const q=[0,1].map(n=>ts.filter(t=>t.lug===n&&!ya.includes(t))),out=[];
   while(q[0].length||q[1].length){const a=q[out.length%2].length?q[out.length%2]:q[1-out.length%2];out.push(a.shift())}
-  return[...out,...ts.filter(t=>t.lug===2)].map((t,i)=>({...t,ron:1+Math.floor(i/4)}))}
+  return[...ya,...out,...ts.filter(t=>t.lug===2&&!ya.includes(t))].map((t,i)=>({...t,ron:1+Math.floor(i/4)}))}
 async function aiPlan(sample,cur,text,signal){
   const now=new Date(),r=await sample.json(`Organizas el día de una persona que se distrae con facilidad y no quiere pasar todo el día en el escritorio.
 Responde solo con un objeto JSON con esta forma:
@@ -455,17 +475,18 @@ Texto libre: ${JSON.stringify(text.slice(0,6000))}`,{signal,cache:false});
     if(!x||typeof x!=='object')continue;
     const t=x.id!=null?cur[+x.id-1]:null,name=String(x.nombre||'').trim().slice(0,120);
     if(!t&&(x.id!=null||!text||!name))continue;
-    const area=int(x.area,4,9,t?t.area:9);
+    const area=t?.af?t.area:int(x.area,4,9,t?t.area:9);
     rows.push({id:t?.id,name,area,lug:int(x.lugar,0,2,area===5?1:0),mins:near(+x.min||15),ron:int(x.ronda,1,50,50),
       pasos:(Array.isArray(x.pasos)?x.pasos:[]).slice(0,4).map(p=>({t:String(p).trim().slice(0,120),d:false})).filter(p=>p.t)})}
   if(!rows.length)throw{code:'invalid_json'};
-  if(text&&!rows.some(r=>!r.id))lines(text).forEach(name=>rows.push({name,area:9,lug:0,mins:15,ron:50,pasos:[]}));
+  if(text&&!rows.some(r=>!r.id))lines(text).forEach(name=>rows.push({name,area:adivina(name)??9,lug:0,mins:15,ron:50,pasos:[]}));
   rows.sort((a,b)=>a.ron-b.ron);
   return{rows,nota:String(r.nota||'').slice(0,220)}}
+const elegida=i=>$(i).value===''?null:+$(i).value;
 let ctl;
 async function organize(){
   if(ctl)return ctl.abort();
-  const raw=$('f-name').value,text=raw.trim(),cur=plan(),area=+$('f-area').value;
+  const raw=$('f-name').value,text=raw.trim(),cur=plan(),area=elegida('f-area');
   if(!text&&cur.length<2){writeTask();return toast('Escribe primero lo que tienes que hacer.')}
   const c=ctl=new AbortController();$('ia').textContent='Cancelar';$('ia-msg').textContent='Organizando tu día. Puede tardar hasta un minuto.';
   let msg='',rows,nota='';
@@ -478,13 +499,13 @@ async function organize(){
     if(c.signal.aborted||e?.code==='cancelled')msg='x';
     else{rows=localPlan(lines(text),area);
       msg=porque(e)+' ';
-      nota=msg+'Alterné tus tareas sin ella; puedes volver a intentarlo.'}}
+      nota=msg+'Acomodé tus tareas por área sin ella. Si alguna quedó mal, cámbiala en Editar.'}}
   ctl=null;$('ia').textContent='Organizar con IA';$('ia-msg').textContent='';
   if(msg==='x')return;
   const undo=applyPlan(rows);S.nota={d:day(),t:nota};
   if($('f-name').value===raw){clearText();addOpen=false}
   keep();draw();toast('Tu día quedó organizado.',()=>{undo();S.nota=null;if(text&&!$('f-name').value){$('f-name').value=S.f['f-name']=raw;addOpen=true}keep();draw()},9000)}
-let tt;function toast(m,undo){clearTimeout(tt);const t=$('toast');t.hidden=false;t.firstChild.textContent=m;t.lastChild.hidden=!undo;t.lastChild.onclick=()=>{undo();t.hidden=true};tt=setTimeout(()=>t.hidden=true,5000)}
+let tt;function toast(m,undo,lb){clearTimeout(tt);const t=$('toast');t.hidden=false;t.firstChild.textContent=m;t.lastChild.hidden=!undo;t.lastChild.textContent=typeof lb==='string'?lb:'Deshacer';t.lastChild.onclick=()=>{undo();t.hidden=true};tt=setTimeout(()=>t.hidden=true,5000)}
 function ask(title,text,opts){
   $('dt').textContent=title;$('dp').textContent=text;$('dc').innerHTML='';
   opts.forEach(([l,f,c])=>{const b=document.createElement('button');b.textContent=l;b.className=c||'';b.onclick=()=>{$('dlg').close();f&&f()};$('dc').append(b)});
@@ -623,7 +644,7 @@ function retos(){
   const R=[{t:`${goal} ${EX[i][0].toLowerCase()}`,cur:count(x=>x===d)[i],goal}];
   const ss=all('s'),old=ss.filter(s=>day(s.at)>=w&&day(s.at)<d),hoy=ss.filter(s=>day(s.at)===d),dn=all('t').filter(t=>t.done),k=h%3;
   if(k===0){const g=Math.min(240,Math.max(15,five(old.reduce((s,x)=>s+x.sec,0)/420*1.1)));R.push({t:`${g} minutos de enfoque`,cur:Math.floor(hoy.reduce((s,x)=>s+x.sec,0)/60),goal:g})}
-  else if(k===1)R.push({t:'2 bloques de 5 minutos o más sin salirte',cur:hoy.filter(s=>s.sec>=290&&!s.slips).length,goal:2});
+  else if(k===1)R.push({t:'2 bloques de 5 minutos o más sin distraerte',cur:hoy.filter(s=>s.sec>=290&&!s.slips&&!s.man).length,goal:2});
   else{const g=Math.min(20,Math.max(3,Math.ceil(dn.filter(t=>day(t.done)>=w&&day(t.done)<d).length/7)+1));R.push({t:`Terminar ${g} tareas`,cur:dn.filter(t=>day(t.done)===d).length,goal:g})}
   const op=ACT.filter(a=>a!==8||now.getDay()%6),last=a=>Math.max(0,...dn.filter(t=>t.area===a&&day(t.done)<d).map(t=>t.done));
   const a=op.map((x,j)=>[last(x),(j+h)%op.length,x]).sort((p,q)=>p[0]-q[0]||p[1]-q[1])[0][2];
@@ -783,53 +804,53 @@ ${JSON.stringify({meta:{levantarse:S.sue.w,horas:S.sue.h},noches:N.map(n=>({dia:
   drCtl=null;$('z-msg').textContent=msg;drawSue()}
 
 /* bloque de enfoque */
-let ac,lastBeat=0;
+let ac;
 const el=()=>{const r=S.run;return Math.max(0,((r.hold||Date.now())-r.start)/1000-r.lost)};
 const awake=on=>N.awake(!!on);
 function begin(m){
   const t=S.items[S.sel];if(!t)return;
   try{ac=ac||new AudioContext();ac.resume()}catch(e){}
-  S.run={task:S.sel,name:t.name,area:t.area,total:m*60,start:Date.now(),lost:0,slips:0,hold:0,why:'',beat:Date.now()};
-  keep();awake(true);if(S.avi!==false)N.permiso();tick()}
+  S.run={task:S.sel,name:t.name,area:t.area,total:m*60,start:Date.now(),lost:0,slips:0,hold:0,why:'',fue:0};
+  keep();awake(true);N.permiso();tick()}
 function ring(){try{navigator.vibrate?.([200,100,200])}catch(e){}
   try{[0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=880;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
 function tick(){
   const r=S.run;$('focus').hidden=!r;barras();if(!r)return;
-  const e=el(),left=Math.max(0,Math.ceil(r.total-e));
-  $('r-name').textContent=r.name;$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
-  dial($('d2'),left/60);
-  $('r-note').textContent=r.hold?'En pausa':r.slips?`Te saliste ${r.slips} ${r.slips===1?'vez':'veces'} y volviste.`:'Quédate en esta pantalla.';
+  const e=el(),c=r.libre?Math.floor(e):Math.max(0,Math.ceil(r.total-e)),z=n=>String(n).padStart(2,'0');
+  $('r-name').textContent=r.name;$('clock').textContent=(c>=3600?Math.floor(c/3600)+':'+z(Math.floor(c%3600/60)):Math.floor(c/60))+':'+z(c%60);
+  dial($('d2'),r.libre?c/60%60:c/60);
+  $('r-note').textContent=r.hold?'En pausa':r.libre?`Llevas ${span(e-r.total)} de más. Toca Terminar cuando acabes.`:r.slips?`Te distrajiste ${r.slips} ${r.slips===1?'vez':'veces'} y volviste.`:'Puedes apagar la pantalla: suena al terminar.';
+  const rt=S.items[r.task];$('r-nta').hidden=!rt;$('r-nta').textContent=rt?.nt?'Ver mis notas':'Escribir una nota';
   $('pause').textContent=r.hold?'Seguir':'Pausar';
   const ps=S.items[r.task]?.pasos||[],pi=ps.findIndex(p=>!p.d);$('r-step').hidden=pi<0;
   if(pi>=0){$('r-step').firstChild.textContent=`Paso ${pi+1} de ${ps.length}: ${ps[pi].t}`;const b=$('r-step').lastChild;b.dataset.step=pi;b.dataset.id=r.task}
-  if(!r.hold&&!document.hidden&&Date.now()-lastBeat>3000){r.beat=lastBeat=Date.now();keep()}
-  if(!r.hold&&e>=r.total)end(true)}
+  if(!r.hold&&!r.libre&&!document.hidden&&e>=r.total)end(true)}
 function end(full){
-  const r=S.run,sec=Math.min(Math.round(el()),r.total);S.run=null;keep();awake(false);tick();
-  if(sec>=30)put(uid('s'),{k:'s',at:Date.now(),sec,area:r.area,name:r.name,slips:r.slips});
+  const r=S.run,e=Math.round(el()),sec=r.libre?e:Math.min(e,r.total),fin=r.start+(r.lost+r.total)*1000,id=r.sid||uid('s');S.run=null;keep();awake(false);tick();
+  if(sec>=30)put(id,{k:'s',at:S.items[id]?.at||(full?Math.min(Date.now(),fin):Date.now()),sec,area:r.area,name:r.name,slips:r.slips});
   if(sec>=30)half(r.task);
-  if(full)ring();
-  const t=S.items[r.task],live=t&&!t.done;
-  ask(full?'¡Cumpliste!':'Bloque cerrado',(sec>=30?`Fueron ${span(sec)} de enfoque`:'Fue muy corto para contarlo')+(r.slips?`, con ${r.slips} ${r.slips===1?'distracción':'distracciones'}.`:'.')+(full?' Ya hiciste lo más difícil, que era empezar.':''),
-   [...(live?[['Seguir 5 minutos más',()=>{S.sel=r.task;begin(5)},'main'],['Terminé la tarea',()=>finish(r.task)]]:[]),[live&&sec>=30?'Dejarla a medias por ahora':'Parar aquí',null,'quiet']])}
+  const t=S.items[r.task],live=t&&!t.done,pas=full?(Date.now()-fin)/1000:0;
+  if(full&&pas<60)ring();
+  /* el tiempo de más se suma al mismo bloque */
+  const seguir=cero=>()=>{S.run={...r,libre:1,sid:id,fue:0,lost:r.lost+(cero?(Date.now()-fin)/1000:0)};keep();awake(true);tick()};
+  ask(full?'¡Cumpliste!':'Bloque cerrado',(sec>=30?`Fueron ${span(sec)} de enfoque`:'Fue muy corto para contarlo')+(sec-r.total>=1?`, ${span(sec-r.total)} más de lo acordado`:'')+(r.slips?`, con ${r.slips} ${r.slips===1?'distracción':'distracciones'}.`:'.')+(pas>=60?` Tu tiempo acabó hace ${span(pas)}.`:full?' Ya hiciste lo más difícil, que era empezar.':''),
+    [...(live&&full?(pas>=60?[[`Seguí trabajando: sumar esos ${span(pas)}`,seguir(0),'main'],['Seguir tiempo desde ahora',seguir(1)]]:[['Seguir tiempo',seguir(0),'main']]):live?[['Seguir 5 minutos más',()=>{S.sel=r.task;begin(5)},'main']]:[]),
+     ...(live?[['Terminé la tarea',()=>finish(r.task)]]:[]),[live&&sec>=30?'Dejarla a medias por ahora':'Parar aquí',null,'quiet']])}
 function finish(id){
   const t=S.items[id],p=plc(t);put(id,{...t,done:Date.now()});const n=plan()[0];
   if(!n)return move(gain(t),()=>ask('Terminaste todo','No queda nada para hoy. Descansa sin culpa.',[['Cerrar',null,'main']]));
   S.sel=n.id;keep();draw();
   move(gain(t),()=>ask(plc(n)===p?'Sigue esta':['Toca volver al escritorio','Toca moverse','Toca salir'][plc(n)],n.name+(n.mins?`, unos ${n.mins} min.`:'.'),[['Empezar 5 minutos',()=>begin(5),'main'],['Ahora no',null,'quiet']]))}
 function resume(){const r=S.run;r.lost+=(Date.now()-r.hold)/1000;r.hold=0;r.why='';keep();awake(true);tick()}
+/* salirse o apagar la pantalla no detiene el tiempo */
+const salio=()=>window.Solo5?.salio?.()!==false;
 function back(){
-  const r=S.run;if(!r||!r.hold||r.why!=='away')return;
-  const ret=Date.now(),gone=(ret-r.hold)/1000;
-  if(gone<4){r.hold=0;r.why='';keep();awake(true);return tick()}
-  tick();
-  ask(`Te fuiste ${span(gone)}`,'Sin culpa: lo que cuenta es volver. ¿Qué pasó?',[
-    ['Me distraje, sigo ahora',()=>{r.slips++;resume()},'main'],
-    ['Seguía con la tarea',()=>{r.lost+=(Date.now()-ret)/1000;r.hold=0;r.why='';keep();awake(true);tick()}],
-    ['Terminar el bloque',()=>{r.slips++;end(false)},'quiet']])}
+  const r=S.run;if(!r||!r.fue)return;
+  const gone=(Date.now()-r.fue)/1000;r.fue=0;keep();awake(!r.hold);tick();
+  if(S.run===r&&!r.hold&&gone>=60&&salio())toast('Tu tiempo siguió corriendo.',()=>{if(S.run!==r)return;r.slips++;r.lost+=gone;keep();tick();toast(`Quité ${span(gone)}. Lo que cuenta es volver.`)},'Me distraje')}
 document.addEventListener('visibilitychange',()=>{
   const r=S.run;
-  if(document.hidden){if(r&&!r.hold){r.hold=Date.now();r.why='away';if($('dlg').open)$('dlg').close();keep()}}
+  if(document.hidden){if(r&&!r.hold){r.fue=Date.now();keep()}}
   else{back();draw();flush()}});
 function stuck(){
   ask('¿Qué te frena?','Elige lo más parecido.',[...STUCK.map(([l,a])=>[l,()=>ask(l,a,S.run?[['Volver a mi tarea',null,'main']]:[[S.items[S.sel]?'Empezar 5 minutos':'Escribir una tarea',()=>S.items[S.sel]?begin(5):writeTask(),'main'],['Ahora no',null,'quiet']])]),['Cerrar',null,'quiet']])}
@@ -898,7 +919,7 @@ document.addEventListener('click',e=>{
   else if(d.lag)setSue({lag:+d.lag});
   else if(d.bl){setSue({bl:+d.bl});if(d.bl==='0')candado(0);else if(window.Solo5&&!window.Solo5.candadoListo())window.Solo5.candadoPermiso()}
   else if(d.dow){const x=[...S.sue.dias];x[d.dow]=x[d.dow]?0:1;setSue({dias:x})}
-  else if(d.avi){S.avi=d.avi==='1';keep();paint();if(S.avi)N.permiso()}
+  else if(d.avi){S.avi=d.avi==='1';keep();paint()}
   else if(d.tor)openReg('tor');
   else if(d.mine)openReg(d.mine);
   else if(d.torx)quit(d.torx,'¿Quitar este torneo?');
@@ -919,18 +940,30 @@ document.addEventListener('click',e=>{
   else if(d.pick){const t=S.items[d.pick];if(t.done)return;
     S.sel=d.pick;if(!isToday(t))put(d.pick,{...t,today:day(),ron:99});
     keep();draw();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-  else if(d.edit){ed=d.edit;const t=S.items[ed];$('e-name').value=t.name;opts('e-area',[...ACT,...(t.area<4?[t.area]:[])].map(n=>[n,AREAS[n]]));$('e-area').value=t.area;$('e-lug').value=plc(t);$('e-min').value=t.mins||0;$('e-move').hidden=!!t.done;$('e-move').textContent=isToday(t)?'Quitar de hoy':'Pasar a hoy';$('e-med').hidden=!!t.done;$('e-med').textContent=t.med?.includes(day())?'Quitar a medias de hoy':'La dejé a medias hoy';$('edit').showModal()}});
+  else if(d.edit){ed=d.edit;const t=S.items[ed];$('e-name').value=t.name;opts('e-area',[...ACT,...(t.area<4?[t.area]:[])].map(n=>[n,AREAS[n]]));$('e-area').value=t.area;$('e-lug').value=plc(t);opts('e-min',[[0,'Sin tiempo'],...[...new Set([...MIN,...(t.mins?[t.mins]:[])])].sort((a,b)=>a-b).map(m=>[m,m+' min'])]);$('e-min').value=t.mins||0;$('e-nt').value=t.nt||'';$('e-move').hidden=!!t.done;$('e-move').textContent=isToday(t)?'Quitar de hoy':'Pasar a hoy';$('e-med').hidden=!!t.done;$('e-med').textContent=t.med?.includes(day())?'Quitar a medias de hoy':'La dejé a medias hoy';$('edit').showModal()}});
 $('go').onclick=()=>S.items[S.sel]?begin(S.mins):writeTask();$('b-add').onclick=writeTask;
-$('add').onsubmit=e=>{e.preventDefault();const l=lines($('f-name').value);if(!l.length)return $('f-name').focus();addOpen=false;addTasks(l,+$('f-area').value);clearText()};
-$('park').onsubmit=e=>{e.preventDefault();if(addTask($('f-park').value,S.run?.area??9)){$('f-park').value='';delete S.f['f-park'];keep();$('f-park').blur()}};
-$('ef').onsubmit=e=>{e.preventDefault();const n=$('e-name').value.trim();if(!n)return;put(ed,{...S.items[ed],name:n,area:+$('e-area').value,lug:+$('e-lug').value,mins:+$('e-min').value});$('edit').close()};
+$('add').onsubmit=e=>{e.preventDefault();const l=lines($('f-name').value);if(!l.length)return $('f-name').focus();addOpen=false;addTasks(l,elegida('f-area'));$('f-area').value='';clearText()};
+$('park').onsubmit=e=>{e.preventDefault();if(addTask($('f-park').value,null)){$('f-park').value='';delete S.f['f-park'];keep();$('f-park').blur()}};
+$('ef').onsubmit=e=>{e.preventDefault();const n=$('e-name').value.trim();if(!n)return;const v=S.items[ed],ar=+$('e-area').value,t={...v,name:n,area:ar,...(ar!==v.area?{af:1}:{}),lug:+$('e-lug').value,mins:+$('e-min').value,nt:$('e-nt').value.trim()};putAll(t.man?hecho(ed,t):{[ed]:t});$('edit').close()};
 $('e-med').onclick=()=>{const t=S.items[ed],d=day();$('edit').close();if(t.med?.includes(d))put(ed,{...t,med:t.med.filter(x=>x!==d)});else half(ed)};
 $('e-x').onclick=()=>$('edit').close();
-$('e-del').onclick=()=>{const id=ed,t=S.items[id];$('edit').close();put(id,null);toast('Tarea borrada.',()=>put(id,t))};
+$('e-del').onclick=()=>{const id=ed,t=S.items[id];$('edit').close();putAll(t.man?{[id]:null,['s'+id.slice(1)]:null}:{[id]:null});toast('Tarea borrada.',()=>putAll(t.man?hecho(id,t):{[id]:t}))};
 $('e-move').onclick=()=>{const t=S.items[ed];$('edit').close();put(ed,{...t,today:isToday(t)?'':day(),ron:99})};
 $('pause').onclick=()=>{const r=S.run;if(r.hold)resume();else{r.hold=Date.now();r.why='pause';keep();awake(false);tick()}};
-$('stop').onclick=()=>end(false);
-$('dlg').addEventListener('cancel',e=>{if(S.run?.why==='away')e.preventDefault()});
+$('stop').onclick=()=>{const r=S.run,x=r.libre?el()-r.total:0;
+  if(x>7200)ask(`Llevas ${span(x)} de más`,'¿Estuviste en la tarea todo ese tiempo?',[['Sí, contarlo todo',()=>end(false),'main'],[`Contar solo ${span(r.total)}`,()=>{r.libre=0;end(false)}],['Seguir',null,'quiet']]);else end(false)};
+/* notas y tareas ya hechas */
+$('h-mas').onclick=()=>{hN+=20;drawHist()};
+$('r-nta').onclick=()=>{ed=S.run.task;$('nap').textContent=S.items[ed].name;$('n-nt').value=S.items[ed].nt||'';$('nta').showModal()};
+$('na-x').onclick=()=>$('nta').close();
+$('naf').onsubmit=e=>{e.preventDefault();$('nta').close();if(S.items[ed])put(ed,{...S.items[ed],nt:$('n-nt').value.trim()});tick();toast('Nota guardada.')};
+/* su tiempo va aparte, marcado como anotado a mano */
+const hecho=(id,t)=>({[id]:t,['s'+id.slice(1)]:t.mins?{k:'s',at:t.done||t.at,sec:t.mins*60,area:t.area,name:t.name,slips:0,man:1}:null});
+$('b-ya').onclick=()=>{$('yf').reset();$('y-dia').value=$('y-dia').max=day();$('ya').showModal()};
+$('y-x').onclick=()=>$('ya').close();
+$('yf').onsubmit=e=>{e.preventDefault();const name=$('y-name').value.trim(),d=$('y-dia').value,id=uid('t');if(!name||!d||d>day())return;
+  const at=d===day()?Date.now():+new Date(d+'T12:00'),t={k:'t',name,area:elegida('y-area')??adivina(name+' '+$('y-nt').value)??9,today:d,done:at,at,ron:99,man:1,mins:Math.min(1440,Math.max(0,Math.round(+$('y-min').value||0))),nt:$('y-nt').value.trim()};
+  $('ya').close();putAll(hecho(id,t));toast(gain(t),()=>putAll({[id]:null,['s'+id.slice(1)]:null}))};
 const opts=(i,a)=>$(i).innerHTML=a.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
 opts('z-h',[7,7.5,8,8.5,9].map(x=>[x,hm(x*60)]));opts('q-l',[[5,'Casi nada'],[15,'Unos 15 min'],[30,'Media hora'],[60,'Una hora'],[90,'Hora y media'],[120,'2 horas o más']]);opts('q-w',[[0,'Nada'],[15,'Unos 15 min'],[30,'Media hora'],[60,'Una hora'],[120,'2 horas o más']]);
 $('z-w').onchange=()=>{if($('z-w').value)setSue({w:$('z-w').value})};$('z-h').onchange=()=>setSue({h:+$('z-h').value});
@@ -953,13 +986,18 @@ $('q-del').onclick=()=>{const id='n'+zEd,v=S.items[id];$('noc').close();put(id,n
 $('qf').onsubmit=e=>{e.preventDefault();const n=leer(),id='n'+zEd;if(isNaN(n.a+n.b))return;$('noc').close();
   const ya=S.items[id]?.ok,ok=ya||zNow!=null&&zNow>=180&&zNow<=tope()+20;if(zEd===day()){S.cama=0;candado(0);if(zNow!=null&&unaViva()&&S.sue.una-Date.now()<72e5)setSue({una:Date.now()})}put(id,{k:'n',d:zEd,...n,...(ok?{ok:1}:{})});
   toast((ok&&!ya?'Te levantaste a la hora: 10 monedas más.':'Noche guardada.')+(lagHoy?` Y sumaste ${lagHoy} lagartijas.`:''));lagHoy=0};
-$('nt-x').onclick=()=>$('nt').close();$('ntf').onsubmit=e=>{e.preventDefault();const l=lines($('f-nt').value),m={},at=Date.now();$('nt').close();if(!l.length)return;l.forEach((name,i)=>m[uid('t')]={k:'t',name,area:9,today:'',done:0,at:at+i,ron:99});putAll(m);toast('Anotado. Ya puedes soltarlo.')};
-opts('f-area',ACT.map(n=>[n,AREAS[n]]));opts('e-lug',LUGAR.map((a,n)=>[n,a]));opts('e-min',[[0,'Sin tiempo'],...MIN.map(m=>[m,m+' min'])]);
-['f-name','f-area','f-park','f-pn','f-pc','f-dr'].forEach(i=>{if(S.f[i]!=null&&(i!=='f-area'||ACT.includes(+S.f[i])))$(i).value=S.f[i];$(i).addEventListener('input',()=>{S.f[i]=$(i).value;keep()})});
+let dic='f-name';document.querySelectorAll('[data-dic]').forEach(b=>b.onclick=()=>{dic=b.dataset.dic;N.dictar(/^f-/.test(dic)?'Di tu tarea. Para otra, di: siguiente tarea':'Di tu nota')});
+window.__dictado=(r,tx)=>{if(r!=='ok')return toast(r==='falta'?'Tu teléfono no tiene dictado por voz. Usa el micrófono del teclado.':'No se entendió. Inténtalo otra vez.');
+  const l=tx.split(/[\s,.;]*\bsiguiente tarea\b[\s,.;:]*/i).map(x=>x.trim()).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)),e=$(dic);if(!l.length)return;
+  e.value=((e.value.trim()?e.value.trimEnd()+'\n':'')+l.join('\n')).slice(0,e.maxLength);e.dispatchEvent(new Event('input'));
+  if(dic==='f-name'){addOpen=true;draw();toast((l.length>1?l.length+' tareas anotadas':'Tarea anotada')+'. Revisa y toca Guardar.');$('add').scrollIntoView({block:'center'})}};
+$('nt-x').onclick=()=>$('nt').close();$('ntf').onsubmit=e=>{e.preventDefault();const l=lines($('f-nt').value),m={},at=Date.now();$('nt').close();if(!l.length)return;l.forEach((name,i)=>m[uid('t')]={k:'t',name,area:adivina(name)??9,today:'',done:0,at:at+i,ron:99});putAll(m);toast('Anotado. Ya puedes soltarlo.')};
+for(const i of ['f-area','y-area'])opts(i,[['','Área automática'],...ACT.map(n=>[n,AREAS[n]])]);opts('e-lug',LUGAR.map((a,n)=>[n,a]));opts('e-min',[[0,'Sin tiempo'],...MIN.map(m=>[m,m+' min'])]);
+['f-name','f-park','f-pn','f-pc','f-dr'].forEach(i=>{if(S.f[i]!=null)$(i).value=S.f[i];$(i).addEventListener('input',()=>{S.f[i]=$(i).value;keep()})});
 $('ia').onclick=organize;$('otra').onclick=()=>{const c=S.items[S.sel],n=plan().find(t=>c&&!plc(t)!==!plc(c));if(n){S.sel=n.id;keep();draw()}};
 
 draw();alarmar();window.__pend=()=>{const p=JSON.parse(N.pendiente());if(p.lag){lagHoy=p.lag;addReps(0,p.lag)}if(p.lev&&!S.run){view('sue');abrirNoche(day(p.lev),ahora(p.lev))}else if(p.ver&&!S.run)view(p.ver);if(S.candP){if(S.candP<Date.now()){S.candP=0;keep()}else if(N.candadoListo()&&N.candado(String(S.candP))){S.candP=0;keep();toast('Listo: el teléfono se bloquea al apagar la pantalla.')}}if(!$('v-sue').hidden){alarmar();drawSue()}};__pend();
-drawIA();if(S.run){awake(!S.run.hold);if(!S.run.hold){S.run.hold=S.run.beat;S.run.why='away'}tick();back()}
+drawIA();if(S.run){awake(!S.run.hold);if(!S.run.hold)S.run.fue=S.run.fue||Date.now();else if(S.run.why==='away'){S.run.hold=0;S.run.why=''}tick();back()}
 setInterval(tick,500);
 let today=day();setInterval(()=>{if(day()!==today){today=day();draw()}},30000);
 connect();drawAct();
