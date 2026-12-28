@@ -1,5 +1,5 @@
-Y5ycY2eztJx4bRhuT+le4ifpnMQW6NWCw+agKSEuYayef7QJQoFk2GuxjuxCz+l5BTd1QYsjxwysMWHVPKHTeWG+5DxxQJ+Cu4UxnI4kCxnH/oSEhVxb298g2GTi4LJFlmQVC8yT5UQGgcO04uU2E860uugkRxbTcP2I+t0Fe83LYfi7qK873lE4Duo6FRfI5z0Ug+TgLYIL68HQ8qqBk1HKrP2ko9VzIkPZ8V1y2neSzxl8YeztoA5lSBFtx0B3K+ukZBBS4ZQe0y8G62Dgl/xde1thw0u6iA77TgvQbQdywlVQDR0zAhsF+A+41lQJrtDPNYo/UJD0tmZYhzK7hcIKJkdLmYzE5wrLX8qi8i1rnB2i0XouUuLZeNQXmuhiK6ZU20RsBVOoUr4bIEyamW4jpQowW+HsiV8UQ6OGddn7PARtnP75PPJEE7xQwRrlc7+30lRb7+OwL0CIF3inhzwN+alThxzCaUXebvaz0ftvfJkzHoAAoB2/szseN97U
-4 3
+Zj4lPIYD3tMlCSLZhy8oV+3bEh5KL9iia/KMRjBx0C7FSgsLHxQYTyx8ZUHQ1XgX4zazf8D4nnoBB37w3pDVc2aBViUmWA/PsBOBfzQCttKA1esUXBGOS/iisvYrDwIQydh6Lr0HjPPmcP3myUxD+2Lq7fBaKDPfVg/XyPLSU8FXFdWMyhr92jU5YNKKM0XYLwpDCR47SDq/znhcNtkK5ZQV09DOHeyAQfqWpkIBnxmg3yror/EHdoV+N8jYMh0P8K3h6gJq6L3NuXpdbtKmppcCw3DTNjf2PtGCVzr/V6lLDbb0sInYlKS0xn5c+AIbcIze5TWK+vQ0OXd35d+Aff3VOeXzt2G5uZtPqutS2PJEloMZ7AlgZTx4pnAnMj5Umap4y2NfOpX/l+xtnTb0MVYSnZYW4BRXa9YIoBNhs9a1T2PgLjg0ok95cSrrts2X68qytw45D/ulTMzoEogX5sZG6oOtT15EGT6CSW3kg2ii5Qr7DhcpCOwtkuK0ESbi
+5 4
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -180,7 +180,7 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
     <div class="links"><button class="help" id="otra" hidden></button><button class="help" data-stuck>No logro arrancar</button></div>
   </div>
   <div id="h-cue" hidden><svg id="mono" viewBox="0 0 200 256" role="img"></svg><h2 id="c-niv"></h2><p id="c-falta"></p><div id="etapas" role="img" aria-label="Las seis etapas del monito"></div></div>
-  <div id="h-sue" hidden><h2 id="z-tit"></h2><p id="z-sub"></p><div class="two"><button id="z-cama">Me voy a dormir</button><button id="z-arriba">Ya me levanté</button></div><button class="help" id="z-no">No puedo dormir</button></div>
+  <div id="h-sue" hidden><h2 id="z-tit"></h2><p id="z-sub"></p><div class="two"><button id="z-cama">Me voy a dormir</button><button id="z-arriba">Ya me levanté</button></div><button class="help" id="z-una" hidden>Quitar la alarma de esta noche</button><button class="help" id="z-no">No puedo dormir</button></div>
   <div id="h-pre" hidden><svg id="coin" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="65" r="52" fill="var(--rim)"/><circle cx="60" cy="58" r="52" fill="var(--shot)"/><circle cx="60" cy="58" r="42" fill="none" stroke="var(--face)" stroke-width="3" opacity=".75"/><path d="M60 58V26A32 32 0 0 1 76 30.300Z" fill="var(--face)" opacity=".9"/><path d="M60 58L76 30.300" stroke="var(--face)" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="58" r="9" fill="var(--face)"/></svg><p id="p-bal"></p><p id="p-bal2"></p></div>
 </div></header>
 <main class="wrap">
@@ -225,8 +225,13 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
       <div id="z-alarma" hidden><h3>Alarma</h3><div class="seg" id="als" role="group" aria-label="Alarma" style="margin-top:8px"><button data-al="1">Activada</button><button data-al="0">Apagada</button></div>
         <div id="z-al2"><div class="seg" id="dows" role="group" aria-label="Días" style="margin-top:8px"></div>
         <h3>Para apagarla</h3><div class="seg" id="rts" role="group" aria-label="Para apagarla" style="margin-top:8px"><button data-rt="pasos">Caminar 30 pasos</button><button data-rt="sumas">Resolver 3 sumas</button></div>
+        <h3>Después, lagartijas</h3><div class="seg" id="lags" role="group" aria-label="Lagartijas para apagar la alarma" style="margin-top:8px"><button data-lag="20">20</button><button data-lag="10">10</button><button data-lag="0">Ninguna</button></div><p style="margin-top:8px;color:var(--mute)">Se suman a Cuerpo.</p>
         <p id="z-perm" style="margin-top:10px;color:var(--mute)"></p><button class="lg" id="z-prueba">Probar la alarma en 10 segundos</button>
-        <details><summary>Si la alarma no suena</summary><p>Algunos teléfonos cierran las apps para ahorrar batería. Abre los permisos de la app y permite el inicio automático, la batería sin restricciones y las notificaciones. Los primeros días deja también tu alarma de siempre.</p><button class="lg" id="z-aj">Abrir los permisos de la app</button></details></div></div></section>
+        <details><summary>Si la alarma no suena</summary><p>Algunos teléfonos cierran las apps para ahorrar batería. Abre los permisos de la app y permite el inicio automático, la batería sin restricciones y las notificaciones. Los primeros días deja también tu alarma de siempre.</p><button class="lg" id="z-aj">Abrir los permisos de la app</button></details></div>
+        <h3>Bloquear el teléfono mientras duermo</h3><div class="seg" id="bls" role="group" aria-label="Bloquear el teléfono mientras duermo" style="margin-top:8px"><button data-bl="1">Activado</button><button data-bl="0">Apagado</button></div>
+        <label style="margin-top:12px">Frase para usar el teléfono<input id="z-fr" maxlength="80" autocomplete="off"></label>
+        <p id="z-bl" style="margin-top:8px;color:var(--mute)"></p><button class="lg" id="z-blp">Dar el permiso</button>
+        <details id="z-blh"><summary>Si no te deja activar el permiso</summary><p>Busca Solo 5 minutos en la lista y activa Mostrar sobre otras apps. Si sale en gris, abre la información de la app, toca los tres puntos de arriba, elige Permitir ajustes restringidos e inténtalo otra vez.</p><button class="lg" id="z-bla">Abrir la información de la app</button></details></div></section>
     <section><div class="mes"><button id="z-ant">Anterior</button><h2 id="z-mes"></h2><button id="z-sig">Siguiente</button></div><div class="cal" id="z-cal"></div><div class="ley" id="z-ley"></div><div class="nums" id="z-num"></div><p>Toca un día para anotarlo o corregirlo.</p></section>
     <section><div class="dr"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 60Q8 42 30 42T52 60Z" fill="var(--face)"/><path d="M24 43L30 52L36 43" fill="none" stroke="var(--act)" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="29" r="13" fill="var(--shot)"/><path d="M16 26Q18 10 32 11Q46 12 51 23Q45 21 43 26Q30 20 16 26Z" fill="var(--knob)"/><circle cx="52" cy="25" r="3.500" fill="var(--face)"/><path d="M22.500 30Q25 32.500 27.500 30M32.500 30Q35 32.500 37.500 30M27 36Q30 38 33 36" fill="none" stroke="var(--on)" stroke-width="1.800" stroke-linecap="round"/></svg><div><h2>Doctor del sueño</h2><p>Un guía dentro de la app. No es un médico real.</p></div></div>
       <div class="caja" id="z-con"></div>
@@ -291,7 +296,7 @@ const STUCK=[
  ['Es muy difícil','Hazlo mal a propósito durante 5 minutos. Un borrador feo se puede arreglar, una hoja vacía no.'],
  ['Me aburre','Conviértelo en carrera: ¿cuánto alcanzas a avanzar antes de que suene el reloj?'],
  ['No tengo energía','Levántate, toma agua y estírate un minuto. Si después sigues igual, elige la tarea más fácil.']];
-let S={items:{},dirty:{},run:null,sel:'',mins:5,reps:10,modo:'',estilo:'calma',mov:true,sue:{w:'06:00',h:8,al:false,dias:[1,1,1,1,1,1,1],rt:'pasos'},cama:0,dr:null,f:{}};
+let S={items:{},dirty:{},run:null,sel:'',mins:5,reps:10,modo:'',estilo:'calma',mov:true,sue:{w:'06:00',h:8,al:false,dias:[1,1,1,1,1,1,1],rt:'pasos',una:0,lag:20,bl:1},cama:0,dr:null,f:{}};
 try{S=Object.assign(S,JSON.parse(N.load()||'{}'))}catch(e){}
 const keep=()=>{N.save(JSON.stringify(S));N.run(S.run&&S.run.why!=='pause'&&S.avi!==false?S.run.name:'')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -702,6 +707,10 @@ const mdia=s=>{const[h,m]=String(s).split(':').map(Number);return h*60+m},hhmm=m
 const hora=m=>new Date(2000,0,1,Math.floor(m/60)%24,m%60).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit',hour12:true}),hm=m=>Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 const pt=s=>s.replace(/\.\./g,'.');
 const dur=n=>Math.max(0,(n.b-n.a+1440)%1440-n.l-n.w),acostar=()=>(mdia(S.sue.w)-S.sue.h*60-15+2880)%1440;
+/* una: alarma única, contada desde que te acuestas */
+const unaViva=()=>S.sue.una>Date.now(),tope=()=>S.sue.una&&day(S.sue.una)===day()?ahora(S.sue.una):mdia(S.sue.w);
+let lagHoy=0;
+const FRASE='mi descanso vale más que el celular',bloquea=()=>(S.sue.bl??1)===1,candado=fin=>window.Solo5?.candado?.(String(fin));
 const noches=k=>{const d=day(shift(1-k));return all('n').filter(n=>n.d>=d).sort((a,b)=>a.d<b.d?-1:1)},prom=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const ahora=(t=Date.now())=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()};
 let zOff=0,drCtl=null,zEd='',zNow=null;
@@ -716,13 +725,13 @@ function consejo(){
 function drawSue(){
   const s=S.sue,w=mdia(s.w),hoy=S.items['n'+day()],enCama=S.cama&&Date.now()-S.cama<16*36e5,h=new Date().getHours();
   $('z-tit').textContent=hoy?'Dormiste '+hm(dur(hoy)):enCama?'Que descanses':'Hoy toca dormir a las '+hora(acostar());
-  $('z-sub').textContent=pt(hoy?`De ${hora(hoy.a)} a ${hora(hoy.b)}.${hoy.ok?' Te levantaste a la hora: 10 monedas.':''}`:enCama?`Te acostaste a las ${hora(ahora(S.cama))}. Deja el teléfono lejos de la cama.`:`Para levantarte a las ${hora(w)}.`);
+  $('z-sub').textContent=pt(hoy?`De ${hora(hoy.a)} a ${hora(hoy.b)}.${hoy.ok?' Te levantaste a la hora: 10 monedas.':''}`:enCama?`Te acostaste a las ${hora(ahora(S.cama))}. ${unaViva()?`La alarma suena a las ${hora(ahora(S.sue.una))}.`:'Deja el teléfono lejos de la cama.'}`:`Para levantarte a las ${hora(w)}.`);
   const m=!hoy&&(enCama||h>=4&&h<14);$('z-arriba').className=m?'main':'';$('z-cama').className=m?'':'main';
   $('z-hor').textContent=pt(`Acuéstate a las ${hora(acostar())}. Incluye 15 minutos para agarrar el sueño.`);
   if(document.activeElement!==$('z-w'))$('z-w').value=s.w;$('z-h').value=s.h;
   $('dows').innerHTML=['D','L','M','M','J','V','S'].map((x,i)=>`<button data-dow="${i}" aria-pressed="${!!s.dias[i]}" aria-label="${['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][i]}">${x}</button>`).join('');
   const press=(id,f)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',f(b.dataset)));
-  press('als',d=>(d.al==='1')===!!s.al);press('rts',d=>d.rt===s.rt);$('z-al2').hidden=!s.al;
+  press('als',d=>(d.al==='1')===!!s.al);press('rts',d=>d.rt===s.rt);press('lags',d=>+d.lag===(s.lag??20));$('z-una').hidden=!unaViva();if(document.activeElement!==$('z-fr'))$('z-fr').value=s.fr||FRASE;press('bls',d=>(d.bl==='1')===bloquea());{const ok=!!window.Solo5?.candadoListo?.();$('z-bl').textContent=ok||!bloquea()?'Empieza al tocar Me voy a dormir y apagar la pantalla. Cada vez que lo desbloquees te pide escribir tu frase. Las llamadas y la alarma siempre pasan.':'Falta un permiso de Android para poder bloquear.';$('z-blp').hidden=$('z-blh').hidden=ok||!bloquea()}$('dows').hidden=!s.al;
   const p=month(zOff),Y=p.getFullYear(),M=p.getMonth(),nm=p.toLocaleDateString('es',{month:'long',...(Y===new Date().getFullYear()?{}:{year:'numeric'})}),n=new Date(Y,M+1,0).getDate(),hd=day(),mt=s.h*60-30;
   $('z-mes').textContent=nm[0].toUpperCase()+nm.slice(1).replace(' de ',' ');$('z-sig').style.visibility=zOff?'':'hidden';
   let c=['L','M','M','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat((new Date(Y,M,1).getDay()+6)%7);
@@ -734,7 +743,7 @@ function drawSue(){
   const[a,b]=consejo();$('z-con').innerHTML=`<b>${esc(a)}</b><p>${esc(pt(b))}</p>`;
   if(!drCtl)$('z-dr').textContent='Consultar al doctor con IA';
   const r=S.dr;$('z-out').innerHTML=r?`<div class="caja"><b>Consulta del ${fecha(r.d)}</b><p>${esc(r.lectura)}</p><ul>${r.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.cita?`<p>${esc(r.cita)}</p>`:''}</div>`:''}
-const alarmar=()=>{const s=S.sue;window.Solo5?.alarma?.(JSON.stringify({on:!!s.al&&s.dias.some(Boolean),w:mdia(s.w),cama:acostar(),dias:s.dias.map(Number),rt:s.rt}));if(window.Solo5?.alarmaEstado)$('z-perm').textContent=window.Solo5.alarmaEstado()};
+const alarmar=()=>{const s=S.sue;window.Solo5?.alarma?.(JSON.stringify({on:!!s.al&&s.dias.some(Boolean),w:mdia(s.w),cama:acostar(),dias:s.dias.map(Number),rt:s.rt,una:s.una||0,lag:s.lag??20,frase:s.fr||FRASE}));if(window.Solo5?.alarmaEstado)$('z-perm').textContent=window.Solo5.alarmaEstado()};
 const setSue=p=>{S.sue={...S.sue,...p};keep();drawSue();alarmar()};
 function abrirNoche(d,real){
   const v=S.items['n'+d],cam=S.cama&&Date.now()-S.cama<16*36e5&&d===day();zEd=d;zNow=real??null;
@@ -886,6 +895,8 @@ document.addEventListener('click',e=>{
   else if(d.noche)abrirNoche(d.noche);
   else if(d.al){setSue({al:d.al==='1'});if(S.sue.al)N.permiso()}
   else if(d.rt)setSue({rt:d.rt});
+  else if(d.lag)setSue({lag:+d.lag});
+  else if(d.bl){setSue({bl:+d.bl});if(d.bl==='0')candado(0);else if(window.Solo5&&!window.Solo5.candadoListo())window.Solo5.candadoPermiso()}
   else if(d.dow){const x=[...S.sue.dias];x[d.dow]=x[d.dow]?0:1;setSue({dias:x})}
   else if(d.avi){S.avi=d.avi==='1';keep();paint();if(S.avi)N.permiso()}
   else if(d.tor)openReg('tor');
@@ -924,20 +935,30 @@ const opts=(i,a)=>$(i).innerHTML=a.map(([v,l])=>`<option value="${v}">${l}</opti
 opts('z-h',[7,7.5,8,8.5,9].map(x=>[x,hm(x*60)]));opts('q-l',[[5,'Casi nada'],[15,'Unos 15 min'],[30,'Media hora'],[60,'Una hora'],[90,'Hora y media'],[120,'2 horas o más']]);opts('q-w',[[0,'Nada'],[15,'Unos 15 min'],[30,'Media hora'],[60,'Una hora'],[120,'2 horas o más']]);
 $('z-w').onchange=()=>{if($('z-w').value)setSue({w:$('z-w').value})};$('z-h').onchange=()=>setSue({h:+$('z-h').value});
 $('z-ant').onclick=()=>{zOff--;drawSue()};$('z-sig').onclick=()=>{zOff=Math.min(0,zOff+1);drawSue()};
-$('z-cama').onclick=()=>{const v=S.cama;S.cama=Date.now();keep();drawSue();toast('Que descanses. Mañana toca Ya me levanté.',()=>{S.cama=v;keep();drawSue()})};
+function acostarme(una){
+  const v=S.cama,u=S.sue.una||0;S.cama=Date.now();setSue({una});if(una)window.Solo5?.permiso?.();
+  const fin=una||Date.now()+S.sue.h*36e5;S.candP=0;
+  if(bloquea()&&candado(fin)===false){S.candP=fin;keep();ask('Falta un permiso','Para bloquear el teléfono mientras duermes, activa Mostrar sobre otras apps y vuelve aquí.'+(una?` Tu alarma ya quedó a las ${pt(hora(ahora(una))+'.')}`:''),[['Dar el permiso',()=>window.Solo5.candadoPermiso(),'main'],['Esta noche no',()=>{S.candP=0;keep()},'quiet']])}
+  else toast(una?`Listo: la alarma suena a las ${pt(hora(ahora(una))+'.')}`:'Que descanses. Mañana toca Ya me levanté.',()=>{S.cama=v;candado(0);setSue({una:u})})}
+$('z-cama').onclick=()=>{
+  if(!window.Solo5?.alarma)return acostarme(0);
+  const t=Date.now(),en=x=>Math.floor((t+x*36e5)/6e4)*6e4;
+  ask('¿Cuánto quieres dormir?','La alarma se pone sola, contando desde ahora.',[...[7,7.5,8,8.5,9].map(x=>[`${hm(x*60)}: suena a las ${hora(ahora(en(x)))}`,()=>acostarme(en(x)),x===S.sue.h?'main':'']),
+    [S.sue.al?`Dejar mi alarma de las ${hora(mdia(S.sue.w))}`:'Dormir sin alarma',()=>acostarme(0)],['Cancelar',null,'quiet']])};
+$('z-una').onclick=()=>{const u=S.sue.una;setSue({una:0});toast(S.sue.al?`Quitada. Queda tu alarma de las ${pt(hora(mdia(S.sue.w))+'.')}`:'Alarma quitada.',()=>setSue({una:u}))};
 $('z-arriba').onclick=()=>abrirNoche(day(),ahora());$('z-no').onclick=desvelo;$('z-dr').onclick=doctor;
-$('z-prueba').onclick=()=>{window.Solo5?.probarAlarma();toast('Bloquea el teléfono: suena en 10 segundos.')};$('z-aj').onclick=()=>window.Solo5?.ajustesApp();$('z-alarma').hidden=!window.Solo5;
+$('z-prueba').onclick=()=>{window.Solo5?.probarAlarma();toast('Bloquea el teléfono: suena en 10 segundos.')};$('z-aj').onclick=()=>window.Solo5?.ajustesApp();$('z-fr').onchange=()=>{setSue({fr:$('z-fr').value.trim()});$('z-fr').value=S.sue.fr||FRASE;toast('Frase guardada.')};$('z-blp').onclick=()=>window.Solo5?.candadoPermiso();$('z-bla').onclick=()=>window.Solo5?.infoApp();$('z-alarma').hidden=!window.Solo5;
 $('q-x').onclick=()=>$('noc').close();['q-a','q-b','q-l','q-w'].forEach(i=>$(i).addEventListener('input',total));
 $('q-del').onclick=()=>{const id='n'+zEd,v=S.items[id];$('noc').close();put(id,null);toast('Noche borrada.',()=>put(id,v))};
 $('qf').onsubmit=e=>{e.preventDefault();const n=leer(),id='n'+zEd;if(isNaN(n.a+n.b))return;$('noc').close();
-  const ya=S.items[id]?.ok,ok=ya||zNow!=null&&zNow>=180&&zNow<=mdia(S.sue.w)+20;if(zEd===day()){S.cama=0}put(id,{k:'n',d:zEd,...n,...(ok?{ok:1}:{})});
-  toast(ok&&!ya?'Te levantaste a la hora: 10 monedas más.':'Noche guardada.')};
+  const ya=S.items[id]?.ok,ok=ya||zNow!=null&&zNow>=180&&zNow<=tope()+20;if(zEd===day()){S.cama=0;candado(0);if(zNow!=null&&unaViva()&&S.sue.una-Date.now()<72e5)setSue({una:Date.now()})}put(id,{k:'n',d:zEd,...n,...(ok?{ok:1}:{})});
+  toast((ok&&!ya?'Te levantaste a la hora: 10 monedas más.':'Noche guardada.')+(lagHoy?` Y sumaste ${lagHoy} lagartijas.`:''));lagHoy=0};
 $('nt-x').onclick=()=>$('nt').close();$('ntf').onsubmit=e=>{e.preventDefault();const l=lines($('f-nt').value),m={},at=Date.now();$('nt').close();if(!l.length)return;l.forEach((name,i)=>m[uid('t')]={k:'t',name,area:9,today:'',done:0,at:at+i,ron:99});putAll(m);toast('Anotado. Ya puedes soltarlo.')};
 opts('f-area',ACT.map(n=>[n,AREAS[n]]));opts('e-lug',LUGAR.map((a,n)=>[n,a]));opts('e-min',[[0,'Sin tiempo'],...MIN.map(m=>[m,m+' min'])]);
 ['f-name','f-area','f-park','f-pn','f-pc','f-dr'].forEach(i=>{if(S.f[i]!=null&&(i!=='f-area'||ACT.includes(+S.f[i])))$(i).value=S.f[i];$(i).addEventListener('input',()=>{S.f[i]=$(i).value;keep()})});
 $('ia').onclick=organize;$('otra').onclick=()=>{const c=S.items[S.sel],n=plan().find(t=>c&&!plc(t)!==!plc(c));if(n){S.sel=n.id;keep();draw()}};
 
-draw();alarmar();window.__pend=()=>{const p=JSON.parse(N.pendiente());if(p.lev&&!S.run){view('sue');abrirNoche(day(p.lev),ahora(p.lev))}else if(p.ver&&!S.run)view(p.ver);if(!$('v-sue').hidden)alarmar()};__pend();
+draw();alarmar();window.__pend=()=>{const p=JSON.parse(N.pendiente());if(p.lag){lagHoy=p.lag;addReps(0,p.lag)}if(p.lev&&!S.run){view('sue');abrirNoche(day(p.lev),ahora(p.lev))}else if(p.ver&&!S.run)view(p.ver);if(S.candP){if(S.candP<Date.now()){S.candP=0;keep()}else if(N.candadoListo()&&N.candado(String(S.candP))){S.candP=0;keep();toast('Listo: el teléfono se bloquea al apagar la pantalla.')}}if(!$('v-sue').hidden){alarmar();drawSue()}};__pend();
 drawIA();if(S.run){awake(!S.run.hold);if(!S.run.hold){S.run.hold=S.run.beat;S.run.why='away'}tick();back()}
 setInterval(tick,500);
 let today=day();setInterval(()=>{if(day()!==today){today=day();draw()}},30000);
