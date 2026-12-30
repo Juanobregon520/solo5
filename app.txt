@@ -1,5 +1,5 @@
-SZWpxUhHWoJQ2kPAZUKZ3qHfG9qYHdPe3X6gRTaOmFGW+8Sz8amu2WFRiahGcGUhIIiwhplENuIuXItFYyeKrmjuX5GuqJXzUp5yktfDujFwsFLnVR9xcxKyUwT8zRDNiBf6HsmSa6LSw1+EluqCq4EGKxBN9hvfIXZAOsf+B8uD+NOOM8vEFn5i0sNFRHAWOBtipr02H+/2IPUwOUEWFLLqq8sV6X32zqqb6wBCvAzEJq9cgKnJMVUZmOJM0c0ItZvbiuIjFifNaXalMJ02/fHToqpMesiM4vI+sSHCqy01ETRtH4DoQMLwTJQAZ6HQR39om64se/E+qODaegFF7nLK1g0sDSzadvK8XUMMYZynstEeQaxcbrNBa4ZVnOeK0bUSlP5df+D9am8Jog409v7tIuoC1vc8SXv8W6BpNzekQD40OrJenEhw8dsz053vemL61QltUyVzXb4mnRsO2yY6eGaNgCpGZ+t/T+c9AqRkuU0Z6mUaHsT/nNQkqOUi
-13 5
+u5ab4Gz4z+tAJVqXEI9gWLvhy+CiU7M46Md5JnHclfgiWOENFf74p+y077JZ1l3BqBYMCI3HQzGWEUaTp8UlBPvv1ih/o/tp5LwTBfNRjBTstHJqtafjTyVWaehqazukU4VKCMN3YZh7f2PPQSeFjc/gn9eKlzPlVCpfmBLf3iTEUOE5dr5e6MG1EE1G9peYpDYSHZwy3NKQE9QsDxPB11vSuFEaOiggApLAIKs8ZGye9OdBWgdF9LhNO/2t3nhJPDeRqU+J+BO2S2khWrA9ht2EESLoNgKVh6KKld+8N6UkX7XkLxUl6bGrimGTopSHDOCk3TKLok0vNwbiwYiFLKcLbDK5o6JtFYYbi7o5Qtq4fuzgNYCUhonxoVgHZRp0NQGA7KP9eirm4aPl1zX4XVGqxRaDTpZpYxiJ73FG+OEuhAnboZBFncMk6TCnnvkYefiGVbu1P8iyyNMZQ8kBy4u2M8qTEHuq7cniXf/qQzO8Q7RWpYHui8yLoESrqHqt
+14 5
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -208,8 +208,9 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
     <section><div class="mes"><button id="m-ant">Anterior</button><h2 id="m-nom"></h2><button id="m-sig">Siguiente</button></div><div id="ejs"></div><button class="lg" data-ver="aju">Cambiar repeticiones en Ajustes</button></section>
   </div>
   <div id="v-pro" hidden>
-    <div class="seg" id="subs" role="group" aria-label="Qué ver"><button data-sub="areas">Áreas</button><button data-sub="sem">Semana</button><button data-sub="tiempo">Tiempo</button></div>
+    <div class="seg" id="subs" role="group" aria-label="Qué ver"><button data-sub="areas">Áreas</button><button data-sub="metas">Metas</button><button data-sub="sem">Semana</button><button data-sub="tiempo">Tiempo</button></div>
     <section id="areas"></section>
+    <section id="metas" style="margin-top:20px"><h2>Mis metas</h2><p id="mt-nada">Pon una meta con fecha y aquí ves si vas a tiempo.</p><div id="mt-l"></div><button class="lg main" id="mt-mas">Agregar una meta</button></section>
     <section id="sem" style="margin-top:20px"><h2>Resumen del domingo</h2><div class="mes" style="margin-top:12px"><button id="w-ant">Anterior</button><span id="w-nom"></span><button id="w-sig">Siguiente</button></div><div id="w-num" class="nums"></div><div id="w-out"></div><button class="main" id="w-ia" style="width:100%;margin-top:16px"></button><p id="w-msg" role="status"></p></section>
     <div id="tiempo" style="margin-top:20px">
       <section><h2>Últimos 7 días</h2><p class="big" id="p-days"></p><p>Fallar un día no borra nada.</p><div class="bars" id="p-bars"></div></section>
@@ -260,6 +261,8 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
     <section><h2>Ayuda</h2>
       <details><summary>Cómo funciona la app</summary><ol><li><b>Hoy:</b> escribe tus tareas, elige una y toca Empezar. La IA puede ordenarlas por ti.</li><li><b>Cuerpo:</b> tus ejercicios del mes y el monito, que crece con ellos.</li><li><b>Sueño:</b> tu horario, el calendario de horas dormidas y el doctor del sueño.</li><li><b>Progreso:</b> cómo avanza cada área. Toca una para ver sus logros.</li><li><b>Premios:</b> los retos del día y lo que canjeas con tus monedas.</li></ol></details>
       <details><summary>Bloquear las apps que te distraen</summary><p>Esta app no puede cerrar otras. Tu Android sí. Los nombres cambian un poco según la marca.</p><ol><li>Abre Ajustes del teléfono y entra a Bienestar digital.</li><li>Busca el modo Sin distracciones, o Concentración.</li><li>Marca las apps que más te distraen.</li><li>Actívalo antes de tocar Empezar.</li></ol></details></section>
+    <section id="s-wid" hidden><h2>Widgets</h2><p>Ve tu avance en la pantalla de inicio sin abrir la app.</p><button class="lg" data-wid="hoy">Mis tareas de hoy</button><button class="lg" data-wid="meta">Mi meta</button><button class="lg" data-wid="linea">Mi enfoque de cada día</button><button class="lg" data-wid="anio">Cuánto va del año</button>
+      <details><summary>Si no aparece o quieres cambiarlo</summary><p>Mantén presionada tu pantalla de inicio, toca Widgets y busca Solo 5 minutos. Para cambiar lo que muestra uno, mantenlo presionado y toca el lápiz o Configurar. Ahí también puedes elegir ejercicio, sueño u otra meta.</p></details></section>
     <section><h2>Actualizaciones</h2><p id="u-est" role="status"></p><button class="lg" id="u-bus"></button></section>
     <section><h2>Tus datos</h2><p id="net" role="status">Conectando con tu cuenta.</p>
       <button class="lg" id="b-arch">Guardar un respaldo</button><button class="lg" id="b-copia">Copiar un respaldo como texto</button>
@@ -301,6 +304,8 @@ label{display:grid;gap:4px;font-size:15px}label input,label select{font-size:16p
 <form class="col" id="cof" style="display:grid"><p id="co-q" style="margin:0"></p><textarea id="co-t" rows="3" maxlength="1000" aria-label="Qué te frena" placeholder="Ej. Me da flojera, no sé cómo empezar (opcional)"></textarea><button type="button" data-dic="co-t" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Decirlo hablando</button><p id="co-m" role="status" style="margin:0"></p><button class="main" id="co-ok">Ayúdame a arrancar</button><button type="button" class="quiet" id="co-x">Cancelar</button></form>
 <div id="co-r" hidden><p id="co-l"></p><div class="caja"><b>Tu primer paso</b><p id="co-p"></p></div><p id="co-a"></p><div class="col"><button class="main" id="co-si"></button><button id="co-otra">Eso no me sirve</button><button class="quiet" id="co-no">Cerrar</button></div></div></dialog>
 <dialog id="si" aria-labelledby="sit"><h2 id="sit">¿A qué hora te despierto?</h2><form class="col" id="sif" style="display:grid"><input type="time" id="si-h" aria-label="Hora de despertarte" required><p id="si-m" role="status" style="margin:0"></p><button class="main">Dormir hasta esa hora</button><button type="button" class="quiet" id="si-x">Cancelar</button></form></dialog>
+<dialog id="mt" aria-labelledby="mtt"><h2 id="mtt"></h2><form class="col" id="mtf" style="display:grid"><label>Mi meta<input id="mt-n" maxlength="60" autocomplete="off" placeholder="Ej. Correr 12 km" required></label><label>Cómo se cuenta<select id="mt-s"></select></label><div class="two" style="margin:0"><label>Quiero llegar a<input id="mt-g" type="number" inputmode="decimal" min="0.1" max="1000000" step="any" required></label><label id="mt-ul">De qué<input id="mt-u" maxlength="16" autocomplete="off" placeholder="km"></label></div><label id="mt-vl">Llevo<input id="mt-v" type="number" inputmode="decimal" min="0" max="1000000" step="any" placeholder="0"></label><label>Para cuándo<input id="mt-f" type="date" required></label><button class="main">Guardar</button><button type="button" id="mt-del">Borrar esta meta</button><button type="button" class="quiet" id="mt-x">Cancelar</button></form></dialog>
+<dialog id="ma" aria-labelledby="mat"><h2 id="mat"></h2><p id="map"></p><form class="col" id="maf" style="display:grid"><label id="mal"><span></span><input id="ma-n" type="number" inputmode="decimal" min="0.1" max="1000000" step="any" required></label><button class="main">Sumar</button><button type="button" class="quiet" id="ma-x">Cancelar</button></form></dialog>
 <dialog id="nt" aria-labelledby="ntt"><h2 id="ntt">Suéltalo aquí</h2><form class="col" id="ntf" style="display:grid"><textarea id="f-nt" rows="3" maxlength="2000" aria-label="Lo que te da vueltas" placeholder="Una idea por línea"></textarea><button type="button" data-dic="f-nt" style="grid-column:1/-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Dictar</button><button class="main">Guardar para después</button><button type="button" class="quiet" id="nt-x">Cancelar</button></form></dialog>
 <div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
 
@@ -357,7 +362,25 @@ const libre=()=>!toco&&!S.run&&!document.hidden&&!$('v-hoy').hidden&&!document.q
 function sola(){let u=0;try{u=+sessionStorage.act||0}catch(e){}if(!libre()||Math.abs(Date.now()-u)<6e4)return;try{sessionStorage.act=Date.now()}catch(e){return}N.aplicar()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)seFue=Date.now();else if(seFue&&Date.now()-seFue>=6e4)revisar()});
 window.__act=(r,pedido)=>{if(auto&&pedido){auto=false;pedido=''}if(r==='lista')setTimeout(sola,300);acto=pedido||r==='lista'||r==='instalar'?r:'';drawAct();if(r==='instalar'&&!pedido&&!S.run&&S.uav!==day()){S.uav=day();keep();toast('Hay una versión nueva. Descárgala en Ajustes.')}};
-let barra='';
+const hayW=()=>typeof N.tableros==='function';let twr=0,barra='';
+
+function tableros(){
+  if(!hayW())return;clearTimeout(twr);twr=0;
+  const s7=(f,a)=>{let n=0;for(let i=a;i<a+7;i++)n+=f(day(shift(-i,base)));return n},D={},M=metas().slice(0,12),suma=(o,k,v)=>{o[k]=(o[k]||0)+v};let base;
+  const mi={},ta={},re={},su={};ses(PT).forEach(s=>suma(mi,day(s.at),s.sec/60));all('t').forEach(t=>{if(t.done)suma(ta,day(t.done),1)});all('r').forEach(r=>suma(re,r.d,r.n.reduce((a,b)=>a+b,0)));all('n').forEach(n=>su[n.d]=dur(n)/60);
+  const LI=[['min','Enfoque',mi,v=>v<1?'0 min':span(v*60)],['tar','Tareas',ta,v=>pl(Math.round(v),'hecha','hechas')],['rep','Ejercicio',re,v=>pl(Math.round(v),'repetición','repeticiones')],['sue','Sueño',su,v=>hm(Math.round(v*60))]],val=M.map(lleva),P=plan().filter(t=>!t.avf),hechas=tasks().filter(t=>t.done&&isToday(t)).length;
+  for(let k=0;k<21;k++){
+    base=shift(k);const d=day(base),o=D[d]={};
+    for(const[id,ti,m,fm]of LI){const f=x=>m[x]||0,a=s7(f,1),b=s7(f,8),c=b?Math.round((a-b)/b*100):null;
+      o[id]={t:ti,s:id==='sue'&&!f(d)?'':fm(f(d))+(id==='sue'?'':' hoy'),linea:[...Array(14)].map((_,i)=>+f(day(shift(i-13,base))).toFixed(2)),...(c==null?{}:{b:(c<0?'↓':'↑')+Math.min(999,Math.abs(c))+'%',bc:c<0?-1:1}),ver:id==='rep'?'cue':id==='sue'?'sue':'pro'}}
+    M.forEach((g,i)=>{const r=rumbo(g,d,val[i]);o['g:'+g.id]={t:g.name,s:quedan(r.q),p:r.pc,pt:r.pc+'% completado',e:r.e,ec:r.c,ver:'met'}});
+    o.meta=M.length?o['g:'+M[0].id]:{t:'Tu meta',s:'Toca para poner la primera',ver:'met'};
+    const h=k?0:hechas,n=h+P.length;o.hoy={t:n&&!P.length?'Terminaste todo':'Hoy',s:n?h+' de '+n+' hechas':'Toca para escribir tus tareas',l:P.slice(0,8).map(t=>t.name),p:n?Math.round(h/n*100):0,ver:'hoy'}}
+  N.tableros(JSON.stringify({orden:[['hoy','Mis tareas de hoy'],['meta','La meta más próxima'],...M.map(g=>['g:'+g.id,'Meta: '+g.name]),['anio','Cuánto va del año'],...LI.map(x=>[x[0],x[1]+' de cada día'])],dias:D}))}
+const prontoW=()=>{if(hayW()&&!twr)twr=setTimeout(tableros,700)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&twr)tableros()});
+const ponW=(tipo,id)=>{tableros();if(!N.widget(tipo,id||tipo))toast('Mantén presionada tu pantalla de inicio, toca Widgets y busca Solo 5 minutos.')};
+function drawW(){$('s-wid').hidden=!hayW()}
 function barras(){const c=e=>(getComputedStyle(e).backgroundColor.match(/\d+/g)||[0,0,0]).slice(0,3).reduce((a,n)=>a*256+ +n,0),f=!$('focus').hidden,a=c(document.querySelector('header')),b=f?a:c(document.body),n=night(),k=[a,b,n].join();if(k!==barra){barra=k;N.bars(a,b,n)}}
 
 /* guardado */
@@ -465,7 +488,7 @@ function draw(){
   const bl=ss.filter(s=>!s.man),sl=bl.reduce((n,s)=>n+(s.slips||0),0),cl=bl.filter(s=>!s.slips).length;
   $('p-slip').textContent=sl+(sl===1?' vez':' veces');
   $('p-slip2').textContent=bl.length?`te distrajiste durante un bloque. ${cl} de ${bl.length} ${bl.length===1?'bloque':'bloques'} sin distraerte.`:'Aquí verás cuántas veces te distraes durante un bloque.';drawHist();
-  drawBody();drawAreas();drawPre();drawWeek();drawSue();checkRetos()}
+  prontoW();drawBody();drawAreas();drawMetas();drawPre();drawWeek();drawSue();checkRetos()}
 let hN=20;
 function drawHist(){
   const T=tasks().filter(t=>t.done).sort((a,b)=>b.done-a.done);let d='',h='';
@@ -717,6 +740,40 @@ function drawPre(){
   const X=all('x').sort((x,y)=>y.at-x.at);$('s-canj').hidden=!X.length;
   $('canjes').innerHTML=X.map(x=>`<div class="lo"><span>${esc(x.name)}<br><small>${new Date(x.at).toLocaleDateString('es',{day:'numeric',month:'long'})}, ${x.cost.toLocaleString('es')} monedas</small></span><button class="quiet" data-xdel="${esc(x.id)}">Devolver</button></div>`).join('');
   $('tarifa').innerHTML=[['Tarea terminada','1 por cada 5 min'],['Cada 10 repeticiones','1'],['Reto del día','10'],['Levantarte a la hora','10'],['Logro por constancia','20'],['Logro de la vida real','50'],['Torneo de jiu-jitsu','50 a 200']].map(x=>`<div class="lo"><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}
+
+/* metas: s dice de dónde sale el avance: '' lo anota la persona, r0 a r3 ejercicios, a4 a a9 horas en un área */
+const FUENTE=()=>[['','Yo voy anotando el avance'],...EX.map((e,i)=>['r'+i,e[0]+' que hago']),...ACT.map(i=>['a'+i,'Horas en '+AREAS[i]])];
+const dias=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5),cifra=n=>(+(+n).toFixed(1)).toLocaleString('es-MX');
+const lleva=g=>g.s?g.s[0]==='r'?count(d=>d>=g.ini&&d<=g.fin)[+g.s[1]]||0:ses(PT).filter(s=>s.area===+g.s[1]&&day(s.at)>=g.ini&&day(s.at)<=g.fin).reduce((n,s)=>n+s.sec,0)/3600:g.n||0;
+const unidad=g=>g.s?g.s[0]==='r'?EX[+g.s[1]][0].toLowerCase():'horas':g.u||'';
+/* compara con lo que tocaría llevar: hasta ayer para no ir con retraso, contando hoy para ir adelante */
+function rumbo(g,hoy=day(),v=lleva(g)){
+  const T=dias(g.ini,g.fin)+1,p=Math.max(0,Math.min(T,dias(g.ini,hoy))),q=dias(hoy,g.fin),pc=Math.max(0,Math.min(100,v/g.g*100));
+  const[e,c]=pc>=100?['Meta cumplida',1]:q<0?['Se acabó el tiempo',-1]:v>=g.g*Math.min(T,p+1)/T?['Adelante del plan',1]:v>=g.g*p/T?['A buen ritmo',0]:['Con retraso',-1];
+  return{v,pc:pc>=100?100:Math.floor(pc),q,e,c,dia:q>=0&&pc<100?(g.g-v)/(q+1):0}}
+const quedan=q=>q<0?'Terminó':q===0?'Es hoy':q===1?'Queda 1 día':'Quedan '+q+' días';
+const cerrada=g=>g.fin<day()||lleva(g)>=g.g,metas=()=>all('g').sort((a,b)=>cerrada(a)-cerrada(b)||(a.fin<b.fin?-1:1));
+function drawMetas(){
+  const M=metas();$('mt-nada').hidden=!!M.length;
+  $('mt-l').innerHTML=M.map(g=>{const r=rumbo(g),u=unidad(g);
+    return`<div class="it"><div><b>${esc(g.name)}</b><span>${r.pc}%</span></div><div class="bar"><i style="width:${r.pc}%"></i></div><p>${esc(cifra(r.v)+' de '+cifra(g.g)+(u?' '+u:''))}. ${quedan(r.q)}.</p><p><b${r.c<0?' style="color:#cf6156"':''}>${r.e}</b>${r.dia?esc('. Te tocan '+cifra(Math.max(.1,r.dia))+(u?' '+u:'')+' por día.'):''}</p><div class="two" style="display:flex">${g.s?'':`<button class="main" style="flex:1" data-mav="${esc(g.id)}">Anotar</button>`}${hayW()?`<button style="flex:1" data-mgw="${esc(g.id)}">Widget</button>`:""}<button class="quiet" data-mged="${esc(g.id)}" aria-label="Editar ${esc(g.name)}">Editar</button></div></div>`}).join('')}
+let mtId='';
+const mtVe=()=>{const a=!$('mt-s').value;$('mt-ul').hidden=$('mt-vl').hidden=!a};
+function abreMeta(id){
+  const g=S.items[id];mtId=g?id:'';$('mtt').textContent=g?'Editar meta':'Nueva meta';
+  $('mt-s').innerHTML=FUENTE().map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+  $('mt-n').value=g?.name||'';$('mt-s').value=g?.s||'';$('mt-g').value=g?.g||'';$('mt-u').value=g?.u||'';$('mt-v').value=g?.n||'';$('mt-f').value=g?.fin||'';$('mt-f').min=g?'':day();$('mt-del').hidden=!g;
+  mtVe();$('mt').showModal()}
+$('mt-s').onchange=mtVe;$('mt-mas').onclick=()=>abreMeta('');$('mt-x').onclick=()=>$('mt').close();$('ma-x').onclick=()=>$('ma').close();
+$('mtf').onsubmit=e=>{e.preventDefault();
+  const n=$('mt-n').value.trim(),s=$('mt-s').value,q=+$('mt-g').value,fin=$('mt-f').value,v=S.items[mtId];if(!n)return $('mt-n').focus();if(!(q>0))return $('mt-g').focus();if(!fin)return $('mt-f').focus();
+  $('mt').close();put(mtId||uid('g'),{k:'g',name:n,s,g:q,u:s?'':$('mt-u').value.trim(),n:s?0:Math.max(0,+$('mt-v').value||0),ini:v?.ini||day(),fin,at:v?.at||Date.now()});toast('Meta guardada.')};
+$('mt-del').onclick=()=>{const id=mtId,v=S.items[id];$('mt').close();put(id,null);toast('Meta borrada.',()=>put(id,v))};
+$('metas').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset||{};
+  if(d.mged)abreMeta(d.mged);else if(d.mgw)ponW('meta','g:'+d.mgw);
+  else if(d.mav){const g=S.items[d.mav];mtId=d.mav;$('mat').textContent=g.name;$('map').textContent=`Llevas ${cifra(g.n||0)} de ${cifra(g.g)}${g.u?' '+g.u:''}.`;$('mal').firstChild.textContent='¿Cuánto avanzaste'+(g.u?', en '+g.u:'')+'?';$('ma-n').value='';$('ma').showModal()}});
+$('maf').onsubmit=e=>{e.preventDefault();const id=mtId,g=S.items[id],x=+$('ma-n').value;if(!g||!(x>0))return;$('ma').close();const n=+((g.n||0)+x).toFixed(3);put(id,{...g,n});
+  toast(n>=g.g&&(g.n||0)<g.g?'¡Meta cumplida!':'Avance anotado.',()=>put(id,g))};
 
 /* logros */
 const fecha=d=>new Date(d+'T12:00').toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
@@ -1099,9 +1156,9 @@ paint();
 const TIT={hoy:'Hoy',cue:'Cuerpo',sue:'Sueño',pro:'Progreso',pre:'Premios',aju:'Ajustes'};
 function view(v){
   for(const x in TIT){$('v-'+x).hidden=x!==v;if(x===v)$('n-'+x).setAttribute('aria-current','page');else $('n-'+x).removeAttribute('aria-current')}
-  $('tit').textContent=TIT[v];if(v==='aju')drawIA();$('start').hidden=v!=='hoy';$('h-cue').hidden=v!=='cue';$('h-pre').hidden=v!=='pre';$('h-sue').hidden=v!=='sue';if(v==='sue'){drawSue();alarmar()}
+  $('tit').textContent=TIT[v];if(v==='aju'){drawIA();drawW()}$('start').hidden=v!=='hoy';$('h-cue').hidden=v!=='cue';$('h-pre').hidden=v!=='pre';$('h-sue').hidden=v!=='sue';if(v==='sue'){drawSue();alarmar()}
   if(v==='pro'&&openA){openA=0;drawAreas()}scrollTo(0,0)}
-function sub(s){['areas','sem','tiempo'].forEach(x=>$(x).hidden=x!==s);document.querySelectorAll('#subs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===s));if(openA){openA=0;drawAreas()}}
+function sub(s){['areas','metas','sem','tiempo'].forEach(x=>$(x).hidden=x!==s);document.querySelectorAll('#subs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===s));if(openA){openA=0;drawAreas()}}
 for(const x in TIT)$('n-'+x).onclick=()=>view(x);
 sub('areas');
 $('b-copia').onclick=async()=>{const x=JSON.stringify({app:'solo5',items:S.items});
@@ -1111,7 +1168,7 @@ $('b-arch').onclick=()=>N.guardarArchivo('solo5-'+day()+'.json',JSON.stringify({
 $('k-pon').onclick=()=>N.clave();$('k-web').onclick=()=>N.web();
 $('k-qui').onclick=()=>ask('¿Quitar tu clave?','La app seguirá funcionando sin IA.',[['Quitar',()=>{N.borrarClave();drawIA()},'main'],['Cancelar',null,'quiet']]);
 $('b-rest').onclick=()=>{
-  let m={};try{const j=JSON.parse($('b-txt').value);if(j.app==='solo5')for(const[id,v]of Object.entries(j.items))if(/^[\w-]{2,40}$/.test(id)&&v&&'tsrcplxowndh'.includes(v.k)&&typeof v.k==='string'&&v.k.length===1)m[id]=v}catch(e){}
+  let m={};try{const j=JSON.parse($('b-txt').value);if(j.app==='solo5')for(const[id,v]of Object.entries(j.items))if(/^[\w-]{2,40}$/.test(id)&&v&&'tsrcplxowndhg'.includes(v.k)&&typeof v.k==='string'&&v.k.length===1)m[id]=v}catch(e){}
   const n=Object.keys(m).length;if(!n)return toast('Ese texto no es un respaldo de esta app.');
   ask('¿Restaurar este respaldo?',`Trae ${n} registros. Se suman a lo que ya tienes; si uno se repite, queda el del respaldo.`,[['Restaurar',()=>{putAll(m);$('b-txt').value='';toast('Respaldo restaurado.')},'main'],['Cancelar',null,'quiet']])};
 $('w-ant').onclick=()=>{wOff--;drawWeek()};$('w-sig').onclick=()=>{wOff=Math.min(0,wOff+1);drawWeek()};$('w-ia').onclick=weekly;
@@ -1143,6 +1200,7 @@ document.addEventListener('click',e=>{
   else if(d.lag)setSue({lag:+d.lag});
   else if(d.bl){setSue({bl:+d.bl});if(d.bl==='0')candado(0);else if(window.Solo5&&!window.Solo5.candadoListo())window.Solo5.candadoPermiso()}
   else if(d.dow){const x=[...S.sue.dias];x[d.dow]=x[d.dow]?0:1;setSue({dias:x})}
+  else if(d.wid)ponW(d.wid);
   else if(d.eco){S.eco=d.eco==='1';keep();drawIA()}
   else if(d.top){N.tope(+d.top);drawIA()}
   else if(d.avi){S.avi=d.avi==='1';keep();paint()}
@@ -1308,7 +1366,7 @@ for(const i of ['f-area','y-area'])opts(i,[['','Área automática'],...ACT.map(n
 ['f-name','f-park','f-pn','f-pc','f-dr'].forEach(i=>{if(S.f[i]!=null)$(i).value=S.f[i];$(i).addEventListener('input',()=>{S.f[i]=$(i).value;keep()})});
 $('ia').onclick=organize;$('otra').onclick=()=>{const c=S.items[S.sel],n=plan().find(t=>c&&!plc(t)!==!plc(c));if(n){S.sel=n.id;keep();draw()}};
 
-draw();alarmar();window.__pend=()=>{const p=JSON.parse(N.pendiente());if(p.lag){lagHoy=p.lag;addReps(0,p.lag)}if(p.lev&&!S.run){view('sue');desperte(day(p.lev),ahora(p.lev))}else if(p.ver&&!S.run)view(p.ver);if(S.candP){if(S.candP<Date.now()){S.candP=0;keep()}else if(N.candadoListo()&&N.candado(String(S.candP))){S.candP=0;keep();toast('Listo: el teléfono se bloquea al apagar la pantalla.')}}if(!$('v-sue').hidden){alarmar();drawSue()}};__pend();
+draw();alarmar();window.__pend=()=>{const p=JSON.parse(N.pendiente());if(p.lag){lagHoy=p.lag;addReps(0,p.lag)}if(p.lev&&!S.run){view('sue');desperte(day(p.lev),ahora(p.lev))}else if(p.ver&&!S.run){if(p.ver==='met'){view('pro');sub('metas')}else if(TIT[p.ver])view(p.ver)}if(S.candP){if(S.candP<Date.now()){S.candP=0;keep()}else if(N.candadoListo()&&N.candado(String(S.candP))){S.candP=0;keep();toast('Listo: el teléfono se bloquea al apagar la pantalla.')}}if(!$('v-sue').hidden){alarmar();drawSue()}};__pend();
 drawIA();if(S.run){awake(!S.run.hold);if(!S.run.hold)S.run.fue=S.run.fue||Date.now();else if(S.run.why==='away'){S.run.hold=0;S.run.why=''}tick();back()}
 despierto();
 setInterval(tick,500);
